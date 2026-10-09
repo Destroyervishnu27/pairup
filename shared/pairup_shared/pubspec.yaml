@@ -40,3 +40,6 @@ dev_dependencies:
   riverpod_generator: ^4.0.9
 
 flutter:
+  # Poppins files that google_fonts loads instead of downloading at runtime.
+  assets:
+    - google_fonts/

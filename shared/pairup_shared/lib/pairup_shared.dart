@@ -11,6 +11,9 @@ library;
 // Riverpod providers — src/providers/
 
 // Theme — src/theme/
+export 'src/theme/pairup_colors.dart';
+export 'src/theme/pairup_text_styles.dart';
+export 'src/theme/pairup_theme.dart';
 
 // Widgets — src/widgets/
 
