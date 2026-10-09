@@ -2,26 +2,54 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "PairUp App",
+      "name": "PairUp App (dev)",
       "type": "dart",
       "request": "launch",
       "cwd": "${workspaceFolder}/Pair Up App",
-      "program": "lib/main.dart"
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=ENV=dev"]
     },
     {
-      "name": "Admin Mobile",
+      "name": "PairUp App (prod)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Pair Up App",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=ENV=prod"]
+    },
+    {
+      "name": "Admin Mobile (dev)",
       "type": "dart",
       "request": "launch",
       "cwd": "${workspaceFolder}/Admin App/Mobile app",
-      "program": "lib/main.dart"
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=ENV=dev"]
     },
     {
-      "name": "Admin Web (Chrome)",
+      "name": "Admin Mobile (prod)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Admin App/Mobile app",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=ENV=prod"]
+    },
+    {
+      "name": "Admin Web (Chrome, dev)",
       "type": "dart",
       "request": "launch",
       "cwd": "${workspaceFolder}/Admin App/Web",
       "program": "lib/main.dart",
-      "deviceId": "chrome"
+      "deviceId": "chrome",
+      "toolArgs": ["--dart-define=ENV=dev"]
+    },
+    {
+      "name": "Admin Web (Chrome, prod)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Admin App/Web",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "toolArgs": ["--dart-define=ENV=prod"]
     }
   ]
 }

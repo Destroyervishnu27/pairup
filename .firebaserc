@@ -1,6 +1,6 @@
 {
   "projects": {
-    "dev": "pairup-dev",
-    "prod": "pairup-prod"
+    "dev": "pairup-iw-dev",
+    "prod": "pairup-iw-prod"
   }
 }

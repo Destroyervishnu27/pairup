@@ -69,6 +69,21 @@ flutter run -d chrome
 
 iOS builds need a Mac with Xcode.
 
+### Environments
+
+Each app picks its Firebase project with `--dart-define=ENV=dev|prod` (default `dev`); the VS Code launch configs set it for you.
+
+```bash
+flutter run --dart-define=ENV=dev
+flutter build apk --dart-define=ENV=prod
+```
+
+The Firebase config files (`lib/firebase_options_dev.dart`, `lib/firebase_options_prod.dart`, `google-services.json`, `GoogleService-Info.plist`) are not committed. On a fresh clone, either run `flutterfire configure` in each app, or run `bash tool/stub_firebase_options.sh` to write placeholders that let the apps analyze and test.
+
+Firebase projects: `pairup-iw-dev` and `pairup-iw-prod`.
+
+Android reads `android/app/google-services.json` natively, and that file belongs to one project at a time. Before a prod Android build, rerun `flutterfire configure` for the prod project so the file matches.
+
 ## Firebase
 
 ```bash

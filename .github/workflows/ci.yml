@@ -21,6 +21,10 @@ jobs:
           channel: stable
           cache: true
 
+      # Real Firebase options files are never committed; the apps need placeholders to compile.
+      - name: Stub Firebase options
+        run: bash tool/stub_firebase_options.sh
+
       # Shared package first: the three apps depend on it by path.
       - name: Shared — pub get
         working-directory: "shared/pairup_shared"
