@@ -9,7 +9,7 @@ One Flutter codebase ships PairUp to Android and iOS, with Firebase handling log
 | Item | Decision |
 | --- | --- |
 | App name | PairUp |
-| Platforms | Android 7.0+ (API 24), iOS 13+, Admin on Web |
+| Platforms | Android 7.0+ (API 24), iOS 15+, Admin on Web |
 | Framework | Flutter (Dart 3) |
 | Backend | Firebase (Auth, Firestore, Storage, Cloud Functions, FCM, Hosting) |
 | Target users | Adults 18+, starting with Indian metro cities |
