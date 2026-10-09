@@ -16,6 +16,13 @@ export 'src/theme/pairup_text_styles.dart';
 export 'src/theme/pairup_theme.dart';
 
 // Widgets — src/widgets/
+export 'src/widgets/gradient_background.dart';
+export 'src/widgets/pairup_avatar.dart';
+export 'src/widgets/pairup_chip.dart';
+export 'src/widgets/pairup_gradient_button.dart';
+export 'src/widgets/pairup_logo.dart';
+export 'src/widgets/pairup_outline_button.dart';
+export 'src/widgets/state_views.dart';
 
 // Shared admin screens — src/admin/
 
