@@ -1,0 +1,10 @@
+# Native splash: white hearts on solid Pair Pink (the native splash cannot draw a gradient).
+# Regenerate with: dart run flutter_native_splash:create
+flutter_native_splash:
+  android: true
+  ios: true
+  color: "#FF3D6E"
+  image: "../../docs/assets/splash_logo.png"
+  android_12:
+    color: "#FF3D6E"
+    image: "../../docs/assets/splash_logo.png"
