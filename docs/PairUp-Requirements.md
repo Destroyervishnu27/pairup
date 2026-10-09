@@ -244,7 +244,7 @@ The go_router redirect checks `authStateChanges()` and the user's `profileComple
 
 | Collection | Doc ID | Key fields |
 | --- | --- | --- |
-| `users` | uid | name, age, gender, interestedIn[], bio, interests[], photos[], geohash, geopoint, ageRange {min,max}, maxDistanceKm, profileComplete, isActive, isVerified, isBanned, lastActive, createdAt |
+| `users` | uid | name, age, gender, interestedIn[], bio, interests[], photos[], job?, city?, geohash, geopoint, ageRange {min,max}, maxDistanceKm, profileComplete, isActive, isVerified, isBanned, lastActive, createdAt |
 | `users/{uid}/private/data` | `data` | phone, dob, exactLocation, fcmTokens[], likesToday, likesResetAt |
 | `users/{uid}/swipes` | targetUid | direction (like / pass / superlike), createdAt |
 | `matches` | uidA_uidB (sorted) | users[2], createdAt, lastMessage, lastMessageAt, unread {uid: count}, isActive, typing {uid: timestamp} |

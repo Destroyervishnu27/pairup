@@ -5,6 +5,15 @@
 library;
 
 // Models — src/models/
+export 'src/models/admin_settings.dart';
+export 'src/models/app_user.dart';
+export 'src/models/block.dart';
+export 'src/models/daily_stats.dart';
+export 'src/models/match.dart';
+export 'src/models/message.dart';
+export 'src/models/private_profile.dart';
+export 'src/models/report.dart';
+export 'src/models/swipe.dart';
 
 // Services and repositories — src/services/
 
@@ -27,3 +36,5 @@ export 'src/widgets/state_views.dart';
 // Shared admin screens — src/admin/
 
 // Utilities — src/utils/
+export 'src/utils/converters.dart';
+export 'src/utils/match_id.dart';

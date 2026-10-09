@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Nested freezed models (e.g. AgeRange) must be written as maps for Firestore.
+          explicit_to_json: true

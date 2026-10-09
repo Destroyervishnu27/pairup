@@ -30,9 +30,9 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 
 ## Phase 2 — Models & services (Week 2)
 
-- [ ] **2.1 Models (freezed).** `AppUser`, `PrivateProfile`, `Swipe` (+ `SwipeDirection` enum), `Match`, `Message`, `Report` (+ `ReportStatus`, `ReportReason`), `Block`, `AdminSettings`, `DailyStats`, with `fromJson/toJson` and `TimestampConverter`, `GeoPointConverter`. Add `matchIdFor(uidA, uidB)` util (sorted + `_`).
+- [x] **2.1 Models (freezed).** `AppUser`, `PrivateProfile`, `Swipe` (+ `SwipeDirection` enum), `Match`, `Message`, `Report` (+ `ReportStatus`, `ReportReason`), `Block`, `AdminSettings`, `DailyStats`, with `fromJson/toJson` and `TimestampConverter`, `GeoPointConverter`. Add `matchIdFor(uidA, uidB)` util (sorted + `_`).
 - [ ] **2.2 Repositories.** `AuthRepository` (phone verify/confirm, Google, Apple, email for admin, signOut, authStateChanges, id-token role claim), `UserRepository`, `SwipeRepository`, `MatchRepository`, `ChatRepository`, `ReportRepository`, `BlockRepository`, `StorageRepository` (compress + upload photo), `AdminRepository`. Expose Riverpod providers for each.
-- [ ] **2.3 Unit tests** for model JSON round-trips and `matchIdFor` using `fake_cloud_firestore` (ask before adding).
+- [x] **2.3 Unit tests** for model JSON round-trips and `matchIdFor` using `fake_cloud_firestore` (ask before adding).
 
 ## Phase 3 — Auth & onboarding (Weeks 3–4)
 

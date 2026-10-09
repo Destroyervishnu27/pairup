@@ -38,6 +38,7 @@ dev_dependencies:
   freezed: ^4.0.2
   json_serializable: ^6.14.1
   riverpod_generator: ^4.0.9
+  fake_cloud_firestore: ^4.3.0
 
 flutter:
   # Poppins files that google_fonts loads instead of downloading at runtime.
