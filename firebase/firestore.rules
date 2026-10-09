@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TODO(3.7): users, users/{uid}/private
+    // TODO(5.4): swipes, matches
+    // TODO(6.5): messages
+    // TODO(8.6): reports, blocks, adminSettings, stats (role custom claim)
+
+    // Deny everything until the rules above are written.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
