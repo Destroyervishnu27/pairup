@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PairUp App",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Pair Up App",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "Admin Mobile",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Admin App/Mobile app",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "Admin Web (Chrome)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/Admin App/Web",
+      "program": "lib/main.dart",
+      "deviceId": "chrome"
+    }
+  ]
+}
