@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter:
+    name: Flutter (shared + apps)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # Shared package first: the three apps depend on it by path.
+      - name: Shared — pub get
+        working-directory: "shared/pairup_shared"
+        run: flutter pub get
+      - name: Shared — build_runner
+        working-directory: "shared/pairup_shared"
+        run: dart run build_runner build --delete-conflicting-outputs
+      - name: Shared — analyze
+        working-directory: "shared/pairup_shared"
+        run: flutter analyze
+      - name: Shared — test
+        working-directory: "shared/pairup_shared"
+        run: flutter test
+
+      - name: User app — pub get
+        working-directory: "Pair Up App"
+        run: flutter pub get
+      - name: User app — analyze
+        working-directory: "Pair Up App"
+        run: flutter analyze
+      - name: User app — test
+        working-directory: "Pair Up App"
+        run: flutter test
+
+      - name: Admin mobile — pub get
+        working-directory: "Admin App/Mobile app"
+        run: flutter pub get
+      - name: Admin mobile — analyze
+        working-directory: "Admin App/Mobile app"
+        run: flutter analyze
+      - name: Admin mobile — test
+        working-directory: "Admin App/Mobile app"
+        run: flutter test
+
+      - name: Admin web — pub get
+        working-directory: "Admin App/Web"
+        run: flutter pub get
+      - name: Admin web — analyze
+        working-directory: "Admin App/Web"
+        run: flutter analyze
+      - name: Admin web — test
+        working-directory: "Admin App/Web"
+        run: flutter test
+
+  functions:
+    name: Cloud Functions
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firebase/functions
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: firebase/functions/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
