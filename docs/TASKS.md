@@ -26,7 +26,7 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 - [x] **1.1 Colors + theme.** In shared: `PairUpColors` (all tokens from CLAUDE.md + `brandGradient`), `PairUpTheme.light()` (Material 3, Poppins via google_fonts, button/card/input/chip/bottom-nav/app-bar themes), `PairUpTextStyles`. Add a small golden/widget test that the theme builds.
 - [x] **1.2 Shared widgets.** `PairUpLogo` (CustomPainter: rounded-square gradient + two white hearts, right one raised; optional wordmark "Pair" ink + "Up" gradient text), `PairUpGradientButton`, `PairUpOutlineButton`, `GradientBackground`, `PairUpAvatar` (initial fallback), `PairUpChip`, `LoadingView`, `ErrorView`, `EmptyView`.
 - [x] **1.3 App icons + splash.** Export the logo to `docs/assets/app_icon_1024.png` (render from `PairUpLogo` or the HTML source), add flutter_launcher_icons and flutter_native_splash (background `#FF3D6E` → use solid pink on native splash) to the user app and admin mobile app. (Ask before adding these two dev packages.)
-- [ ] **1.4 Theme everywhere.** Each app's `MaterialApp.router` uses `PairUpTheme.light()`. Create a temporary "Design preview" screen in the user app that shows logo, buttons, chips, colors — compare with `docs/assets/pairup-app-screens.png`.
+- [x] **1.4 Theme everywhere.** Each app's `MaterialApp.router` uses `PairUpTheme.light()`. Create a temporary "Design preview" screen in the user app that shows logo, buttons, chips, colors — compare with `docs/assets/pairup-app-screens.png`.
 
 ## Phase 2 — Models & services (Week 2)
 

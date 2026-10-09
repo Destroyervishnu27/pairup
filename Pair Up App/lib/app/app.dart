@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pairup_shared/pairup_shared.dart';
 
+import 'router.dart';
 import 'strings.dart';
 
 /// Root widget of the PairUp app.
-///
-/// Placeholder shell: the PairUp theme arrives in task 1.4 and the router in 3.1.
-class PairUpApp extends StatelessWidget {
+class PairUpApp extends ConsumerWidget {
   const PairUpApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       title: Strings.appName,
       debugShowCheckedModeBanner: false,
-      home: Scaffold(body: Center(child: Text(Strings.appName))),
+      theme: PairUpTheme.light(),
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }
