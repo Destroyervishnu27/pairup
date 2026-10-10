@@ -77,3 +77,6 @@ Thumbs.db
 desktop.ini
 .history/
 .claude/settings.local.json
+
+# Shareable test builds
+dist/
