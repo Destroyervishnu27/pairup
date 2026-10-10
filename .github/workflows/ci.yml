@@ -121,5 +121,5 @@ jobs:
       - name: Function trigger tests on the emulator
         run: >-
           npx --yes firebase-tools@15 emulators:exec
-          --only firestore --project demo-pairup
+          --only firestore,auth --project demo-pairup
           "npm --prefix firebase/functions test"

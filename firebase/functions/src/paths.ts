@@ -10,6 +10,7 @@ export const REPORTS = "reports";
 export const BLOCKS = "blocks";
 export const ADMIN_SETTINGS_DOC = "adminSettings/app";
 export const STATS = "stats";
+export const PHOTO_REVIEWS = "photoReviews";
 
 /** Likes a free user may send per 24 hours when no admin setting exists. */
 export const DEFAULT_DAILY_LIKE_LIMIT = 50;

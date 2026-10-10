@@ -71,17 +71,17 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 ## Phase 7 — Safety & account (Week 10)
 
 - [x] **7.1 Block + report** UI on profile detail and chat; report reasons list; block hides both ways.
-- [ ] **7.2 Function `onPhotoUploaded`**: Cloud Vision SafeSearch; flagged → move to review list + hide.
-- [ ] **7.3 Functions `banUser` / `deleteAccount`**: disable/delete Auth user, delete Firestore docs + Storage photos.
+- [x] **7.2 Function `onPhotoUploaded`**: Cloud Vision SafeSearch; flagged → move to review list + hide.
+- [x] **7.3 Functions `banUser` / `deleteAccount`**: disable/delete Auth user, delete Firestore docs + Storage photos.
 - [ ] **7.4 My profile + Edit profile + Account settings** screens like mockup 6 (completion ring, photo grid, interests, pause, logout, delete account with confirm).
 
 ## Phase 8 — Admin core (Weeks 11–12)
 
-- [ ] **8.1 Function `setAdminRole`** (callable, superAdmin only) + script `firebase/functions/scripts/makeSuperAdmin.ts` to set the first superAdmin by email.
+- [x] **8.1 Function `setAdminRole`** (callable, superAdmin only) + script `firebase/functions/scripts/makeSuperAdmin.ts` to set the first superAdmin by email.
 - [ ] **8.2 Shared admin screens** in `pairup_shared/lib/src/admin/`: admin login (email/password + role check), dashboard (KPI cards + sign-ups chart), users list/search/detail with suspend/ban/delete, reports queue with filters (Open / In review / Closed) and Ban/Warn/Dismiss actions.
 - [ ] **8.3 Admin Web shell**: ink sidebar with gradient active item, top bar, responsive layout (match `docs/assets/pairup-admin-screens.png`).
 - [ ] **8.4 Admin Mobile shell**: bottom tabs Home / Users / Reports / More.
-- [ ] **8.5 Scheduled Function `aggregateDailyStats`** writing `stats/daily_YYYY-MM-DD`.
+- [x] **8.5 Scheduled Function `aggregateDailyStats`** writing `stats/daily_YYYY-MM-DD`.
 - [x] **8.6 Admin rules + tests** (only role claims can read reports/admin data).
 
 ## Phase 9 — Admin extras (Week 13)

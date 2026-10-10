@@ -253,6 +253,8 @@ The go_router redirect checks `authStateChanges()` and the user's `profileComple
 | `blocks` | blockerUid_blockedUid | blockerId, blockedId, createdAt |
 | `adminSettings` | `app` | dailyLikeLimit, minAge, bannedWords[], minAppVersion |
 | `stats` | `daily_YYYY-MM-DD` | signups, activeUsers, matches, reports (written by a scheduled Function) |
+| `photoReviews` | auto | uid, storagePath, photoUrl, adult, violence, racy, status (pending / approved / removed), handledBy, createdAt (written by `onPhotoUploaded`) |
+| `verifications` | uid | selfieUrl, status (pending / approved / rejected), handledBy, createdAt |
 
 **Design rules:**
 

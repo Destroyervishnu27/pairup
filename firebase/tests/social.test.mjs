@@ -327,6 +327,43 @@ describe("admin data", () => {
     );
   });
 
+  test("the photo review queue is for admins; moderators decide, nobody else writes", async () => {
+    await seed(env, {"photoReviews/p1": {uid: "alice", status: "pending"}});
+    const decision = {status: "removed", handledBy: "mod"};
+
+    await assertFails(getDoc(doc(dbAs(env, "alice"), "photoReviews/p1")));
+    await assertSucceeds(getDoc(doc(dbAs(env, "view", "viewer"), "photoReviews/p1")));
+    await assertFails(updateDoc(doc(dbAs(env, "view", "viewer"), "photoReviews/p1"), decision));
+    await assertFails(
+      updateDoc(doc(dbAs(env, "mod", "moderator"), "photoReviews/p1"), {uid: "bob"}),
+    );
+    await assertSucceeds(updateDoc(doc(dbAs(env, "mod", "moderator"), "photoReviews/p1"), decision));
+    await assertFails(
+      setDoc(doc(dbAs(env, "mod", "moderator"), "photoReviews/p2"), {uid: "bob", status: "pending"}),
+    );
+  });
+
+  test("a user requests verification for themselves; a moderator decides", async () => {
+    const request = {selfieUrl: "selfie.jpg", status: "pending", createdAt: serverTimestamp()};
+    await assertSucceeds(setDoc(doc(dbAs(env, "alice"), "verifications/alice"), request));
+    await assertFails(setDoc(doc(dbAs(env, "alice"), "verifications/bob"), request));
+    await assertFails(
+      setDoc(doc(dbAs(env, "bob"), "verifications/bob"), {...request, status: "approved"}),
+    );
+
+    await assertSucceeds(getDoc(doc(dbAs(env, "alice"), "verifications/alice")));
+    await assertFails(getDoc(doc(dbAs(env, "bob"), "verifications/alice")));
+    await assertFails(
+      updateDoc(doc(dbAs(env, "alice"), "verifications/alice"), {status: "approved"}),
+    );
+    await assertSucceeds(
+      updateDoc(doc(dbAs(env, "mod", "moderator"), "verifications/alice"), {
+        status: "approved",
+        handledBy: "mod",
+      }),
+    );
+  });
+
   test("a made-up role claim grants nothing", async () => {
     await seed(env, {"reports/r1": {reporterId: "alice", reportedId: "bob", status: "open"}});
     await assertFails(getDoc(doc(dbAs(env, "eve", "owner"), "reports/r1")));

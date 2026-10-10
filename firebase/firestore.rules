@@ -108,7 +108,7 @@ service cloud.firestore {
           && !changedKeys().hasAny(['isVerified', 'isBanned', 'createdAt'])
           && (!changedKeys().hasAny(['age']) || ageMatchesDob(uid, request.resource.data.age))
         ) || (
-          // Moderators may suspend, reset verification and remove photos.
+          // Moderators may suspend, verify or reset verification, and remove photos.
           isModerator() && changedKeys().hasOnly(['isActive', 'isVerified', 'photos'])
         );
 
@@ -256,6 +256,40 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.blockerId == request.auth.uid;
 
       allow update: if false;
+    }
+
+    // ---------- photoReviews: photos flagged by onPhotoUploaded ----------
+
+    match /photoReviews/{reviewId} {
+      allow read: if isAdmin();
+
+      // A moderator approves or removes the photo; the queue itself is
+      // written by the Function.
+      allow update: if isModerator()
+        && changedKeys().hasOnly(['status', 'handledBy'])
+        && request.resource.data.status in ['pending', 'approved', 'removed']
+        && request.resource.data.handledBy == request.auth.uid;
+
+      allow create, delete: if false;
+    }
+
+    // ---------- verifications/{uid}: selfie verification requests ----------
+
+    match /verifications/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['selfieUrl', 'status', 'createdAt'])
+        && request.resource.data.selfieUrl is string
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isModerator()
+        && changedKeys().hasOnly(['status', 'handledBy'])
+        && request.resource.data.status in ['pending', 'approved', 'rejected']
+        && request.resource.data.handledBy == request.auth.uid;
+
+      allow delete: if false;
     }
 
     // ---------- adminSettings/app ----------
