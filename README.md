@@ -95,6 +95,10 @@ npm run build
 # Local emulators (from the repository root)
 firebase emulators:start
 
+# Security rules tests (starts the emulators, runs the tests, stops them)
+cd firebase/tests && npm install && cd ../..
+firebase emulators:exec --only firestore,storage --project demo-pairup "npm --prefix firebase/tests test"
+
 # Deploy rules, indexes and functions
 firebase deploy --only firestore:rules,firestore:indexes,storage,functions
 ```

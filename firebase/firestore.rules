@@ -1,15 +1,276 @@
 rules_version = '2';
 
+// PairUp security rules. Collection names must match FirestorePaths in
+// shared/pairup_shared and the Cloud Functions.
+//
+// Cloud Functions use the Admin SDK and bypass these rules; anything marked
+// "Functions only" is simply denied to clients.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // TODO(3.7): users, users/{uid}/private
-    // TODO(5.4): swipes, matches
-    // TODO(6.5): messages
-    // TODO(8.6): reports, blocks, adminSettings, stats (role custom claim)
+    // ---------- Helpers ----------
 
-    // Deny everything until the rules above are written.
-    match /{document=**} {
-      allow read, write: if false;
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Admin roles live in the `role` custom claim, set by the setAdminRole Function.
+    function hasRole(roles) {
+      return signedIn() && 'role' in request.auth.token && request.auth.token.role in roles;
+    }
+
+    function isAdmin() {
+      return hasRole(['superAdmin', 'moderator', 'viewer']);
+    }
+
+    function isModerator() {
+      return hasRole(['superAdmin', 'moderator']);
+    }
+
+    function isSuperAdmin() {
+      return hasRole(['superAdmin']);
+    }
+
+    // Fields the request changes, compared with the stored document.
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ---------- users/{uid}: public profile ----------
+
+    function userKeys() {
+      return ['name', 'age', 'gender', 'interestedIn', 'bio', 'interests', 'photos', 'job', 'city',
+              'geohash', 'geopoint', 'ageRange', 'maxDistanceKm', 'profileComplete', 'isActive',
+              'isVerified', 'isBanned', 'lastActive', 'createdAt'];
+    }
+
+    function validUser(data) {
+      return data.keys().hasOnly(userKeys())
+        && (!('name' in data) || (data.name is string && data.name.size() >= 1 && data.name.size() <= 30))
+        && (!('age' in data) || (data.age is int && data.age >= 18 && data.age <= 120))
+        && (!('gender' in data) || data.gender in ['man', 'woman', 'other'])
+        && (!('interestedIn' in data) || (data.interestedIn is list && data.interestedIn.size() <= 3))
+        && (!('bio' in data) || (data.bio is string && data.bio.size() <= 500))
+        && (!('interests' in data) || (data.interests is list && data.interests.size() <= 5))
+        && (!('photos' in data) || (data.photos is list && data.photos.size() <= 6))
+        && (!('job' in data) || (data.job is string && data.job.size() <= 60))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 60))
+        && (!('maxDistanceKm' in data) || (data.maxDistanceKm is int && data.maxDistanceKm >= 2 && data.maxDistanceKm <= 100))
+        && (!('isActive' in data) || data.isActive is bool)
+        && (!('profileComplete' in data) || data.profileComplete is bool);
+    }
+
+    // A complete profile has passed every onboarding step.
+    function completeProfileIsValid(data) {
+      return !data.get('profileComplete', false)
+        || (data.get('name', '').size() >= 2
+            && data.get('age', 0) >= 18
+            && data.get('photos', []).size() >= 2
+            && data.get('interests', []).size() >= 3
+            && 'gender' in data
+            && 'geohash' in data);
+    }
+
+    // Age in whole years for a date of birth, on the server's clock (UTC).
+    function ageFromDob(dob) {
+      let hadBirthday = request.time.month() > dob.month()
+        || (request.time.month() == dob.month() && request.time.day() >= dob.day());
+      return request.time.year() - dob.year() - (hadBirthday ? 0 : 1);
+    }
+
+    // The public age must agree with the private date of birth. One year of
+    // slack covers the gap between the user's time zone and UTC on a birthday.
+    function ageMatchesDob(uid, age) {
+      let private = getAfter(/databases/$(database)/documents/users/$(uid)/private/data);
+      let fromDob = ageFromDob(private.data.dob);
+      return private != null && 'dob' in private.data && age >= fromDob - 1 && age <= fromDob + 1;
+    }
+
+    match /users/{uid} {
+      // Any signed-in user can read public profiles (Discover, matches, chat).
+      allow read: if signedIn();
+
+      allow create: if isOwner(uid)
+        && validUser(request.resource.data)
+        && completeProfileIsValid(request.resource.data)
+        // Protected fields can only be set by moderators or Functions.
+        && request.resource.data.get('isVerified', false) == false
+        && request.resource.data.get('isBanned', false) == false
+        && (!('age' in request.resource.data) || ageMatchesDob(uid, request.resource.data.age));
+
+      allow update: if (
+          isOwner(uid)
+          && validUser(request.resource.data)
+          && completeProfileIsValid(request.resource.data)
+          && !changedKeys().hasAny(['isVerified', 'isBanned', 'createdAt'])
+          && (!changedKeys().hasAny(['age']) || ageMatchesDob(uid, request.resource.data.age))
+        ) || (
+          // Moderators may suspend, reset verification and remove photos.
+          isModerator() && changedKeys().hasOnly(['isActive', 'isVerified', 'photos'])
+        );
+
+      // Accounts are deleted by the deleteAccount Function.
+      allow delete: if false;
+
+      // ---------- users/{uid}/private/data: sensitive fields ----------
+
+      match /private/{docId} {
+        allow read: if isOwner(uid) && docId == 'data';
+
+        allow create: if isOwner(uid) && docId == 'data'
+          && request.resource.data.keys().hasOnly(['phone', 'dob', 'exactLocation', 'fcmTokens'])
+          && (!('dob' in request.resource.data) || request.resource.data.dob is timestamp);
+
+        allow update: if isOwner(uid) && docId == 'data'
+          && request.resource.data.keys().hasOnly(
+               ['phone', 'dob', 'exactLocation', 'fcmTokens', 'likesToday', 'likesResetAt'])
+          // The like counter belongs to the swipe Function.
+          && !changedKeys().hasAny(['likesToday', 'likesResetAt'])
+          // A date of birth cannot be changed once it has been set.
+          && (!('dob' in resource.data) || !changedKeys().hasAny(['dob']));
+
+        allow delete: if false;
+      }
+
+      // ---------- users/{uid}/swipes/{targetUid} ----------
+
+      match /swipes/{targetUid} {
+        allow read: if isOwner(uid);
+
+        allow create: if isOwner(uid)
+          && targetUid != uid
+          && request.resource.data.keys().hasOnly(['direction', 'createdAt'])
+          && request.resource.data.direction in ['like', 'pass', 'superlike']
+          && request.resource.data.createdAt == request.time;
+
+        // A swipe is final.
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------- matches/{matchId}: created by onSwipeCreated only ----------
+
+    function isParticipant(matchData) {
+      return signedIn() && request.auth.uid in matchData.users;
+    }
+
+    // Only the caller's own entry of a per-user map changed.
+    function onlyOwnEntryChanged(field) {
+      return request.resource.data.get(field, {}).diff(resource.data.get(field, {}))
+        .affectedKeys().hasOnly([request.auth.uid]);
+    }
+
+    match /matches/{matchId} {
+      allow read: if isParticipant(resource.data) || isModerator();
+
+      // Clients never create matches.
+      allow create, delete: if false;
+
+      allow update: if (
+          isParticipant(resource.data)
+          && changedKeys().hasOnly(['unread', 'typing', 'isActive'])
+          // Read: reset my own unread count to zero.
+          && (!changedKeys().hasAny(['unread'])
+              || (onlyOwnEntryChanged('unread') && request.resource.data.unread[request.auth.uid] == 0))
+          // Typing: touch or clear my own typing time.
+          && (!changedKeys().hasAny(['typing']) || onlyOwnEntryChanged('typing'))
+          // Unmatch: active -> inactive, never back.
+          && (!changedKeys().hasAny(['isActive']) || request.resource.data.isActive == false)
+        ) || (
+          // Moderators may deactivate a match.
+          isModerator() && changedKeys().hasOnly(['isActive'])
+        );
+
+      // ---------- matches/{matchId}/messages/{messageId} ----------
+
+      match /messages/{messageId} {
+        function parentMatch() {
+          return get(/databases/$(database)/documents/matches/$(matchId)).data;
+        }
+
+        allow read: if isParticipant(parentMatch()) || isModerator();
+
+        allow create: if isParticipant(parentMatch())
+          && parentMatch().isActive == true
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'imageUrl', 'createdAt', 'readBy'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.readBy.size() == 0;
+
+        // Read receipts: a participant may add only their own uid to readBy.
+        allow update: if isParticipant(parentMatch())
+          && changedKeys().hasOnly(['readBy'])
+          && request.resource.data.readBy.toSet().difference(resource.data.readBy.toSet())
+               .hasOnly([request.auth.uid])
+          && request.resource.data.readBy.toSet().hasAll(resource.data.readBy);
+
+        allow delete: if false;
+      }
+    }
+
+    // ---------- reports: users create, moderators handle ----------
+
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(
+             ['reporterId', 'reportedId', 'reason', 'details', 'matchId', 'status', 'createdAt'])
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.reportedId is string
+        && request.resource.data.reportedId != request.auth.uid
+        && request.resource.data.reason in
+             ['fakeProfile', 'harassment', 'spam', 'explicitPhoto', 'underage', 'other']
+        && request.resource.data.get('details', '').size() <= 500
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if isAdmin();
+
+      allow update: if isModerator()
+        && changedKeys().hasOnly(['status', 'action', 'handledBy'])
+        && request.resource.data.status in ['open', 'inReview', 'closed']
+        && request.resource.data.handledBy == request.auth.uid;
+
+      allow delete: if false;
+    }
+
+    // ---------- blocks/{blockerUid_blockedUid} ----------
+
+    match /blocks/{blockId} {
+      allow read: if signedIn()
+        && (resource.data.blockerId == request.auth.uid || resource.data.blockedId == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['blockerId', 'blockedId', 'createdAt'])
+        && request.resource.data.blockerId == request.auth.uid
+        && request.resource.data.blockedId is string
+        && request.resource.data.blockedId != request.auth.uid
+        && blockId == request.auth.uid + '_' + request.resource.data.blockedId
+        && request.resource.data.createdAt == request.time;
+
+      allow delete: if signedIn() && resource.data.blockerId == request.auth.uid;
+
+      allow update: if false;
+    }
+
+    // ---------- adminSettings/app ----------
+
+    match /adminSettings/{docId} {
+      // The app reads the version gate and limits; only a superAdmin edits them.
+      allow read: if signedIn();
+      allow write: if isSuperAdmin() && docId == 'app';
+    }
+
+    // ---------- stats/daily_YYYY-MM-DD: written by aggregateDailyStats ----------
+
+    match /stats/{docId} {
+      allow read: if isAdmin();
+      allow write: if false;
     }
   }
 }

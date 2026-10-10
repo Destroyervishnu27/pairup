@@ -42,7 +42,7 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 - [x] **3.4 Google + Apple sign-in** (Apple button only shown on iOS).
 - [x] **3.5 Onboarding steps 1–5** (name + DOB with 18+ block, gender + interested in, photos 2–6 with crop/compress/upload and reorder, bio + 3–5 interests, location permission). Writes public profile + `private/data`, sets `profileComplete`.
 - [ ] **3.6 (YOU) Android SHA-1/SHA-256 + iOS APNs/URL schemes.** Give me commands (`./gradlew signingReport`) and console steps; update `Info.plist` URL scheme for Google sign-in.
-- [ ] **3.7 Firestore + Storage rules for users/private/photos** + emulator rules tests (`@firebase/rules-unit-testing` in `firebase/functions/test` or `firebase/tests`).
+- [x] **3.7 Firestore + Storage rules for users/private/photos** + emulator rules tests (`@firebase/rules-unit-testing` in `firebase/functions/test` or `firebase/tests`).
 
 ## Phase 4 — Discover & swipe (Weeks 5–6)
 

@@ -2,9 +2,25 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // TODO(3.7): users/{uid}/photos/* — owner only, images only, max 5 MB
+    // Profile photos: users/{uid}/photos/{file}
+    match /users/{uid}/photos/{fileName} {
+      // Signed-in users see profile photos in Discover, matches and chat.
+      allow read: if request.auth != null;
 
-    // Deny everything until the rules above are written.
+      // Only the owner uploads, images only, at most 5 MB.
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.contentType.matches('image/.*')
+        && request.resource.size < 5 * 1024 * 1024;
+
+      // The owner removes their own photos; moderators remove flagged ones.
+      allow delete: if request.auth != null
+        && (request.auth.uid == uid
+            || ('role' in request.auth.token
+                && request.auth.token.role in ['superAdmin', 'moderator']));
+    }
+
+    // Everything else is denied.
     match /{allPaths=**} {
       allow read, write: if false;
     }
