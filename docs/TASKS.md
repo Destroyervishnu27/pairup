@@ -55,18 +55,18 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 
 ## Phase 5 — Matching (Week 7)
 
-- [ ] **5.1 Function `onSwipeCreated`**: enforce daily like limit, if like/superlike and reverse like exists → create `matches/{id}` in a transaction (idempotent), send FCM to both; superlike → push to target.
+- [x] **5.1 Function `onSwipeCreated`**: enforce daily like limit, if like/superlike and reverse like exists → create `matches/{id}` in a transaction (idempotent), send FCM to both; superlike → push to target.
 - [ ] **5.2 "It's a Match" screen** like mockup 3 (listen for new matches created while user is swiping).
 - [ ] **5.3 Matches list screen** like mockup 5 (new matches row, conversations sorted by `lastMessageAt`, unread badge).
-- [ ] **5.4 Rules + tests** for swipes and matches (clients cannot write matches).
+- [x] **5.4 Rules + tests** for swipes and matches (clients cannot write matches).
 
 ## Phase 6 — Chat & push (Weeks 8–9)
 
 - [ ] **6.1 Chat screen** like mockup 4: paginated stream (30), gradient sent bubbles, white received bubbles, date separators, "Seen" receipts, typing indicator, send button.
-- [ ] **6.2 Function `onMessageCreated`**: update lastMessage/lastMessageAt/unread, push to receiver (skip if muted/blocked).
+- [x] **6.2 Function `onMessageCreated`**: update lastMessage/lastMessageAt/unread, push to receiver (skip if muted/blocked).
 - [ ] **6.3 FCM in app**: request permission, save/remove tokens, foreground notifications via flutter_local_notifications, tap → open chat/match.
 - [ ] **6.4 Unmatch** (Function or rules-safe update) and hide chat for both.
-- [ ] **6.5 Rules + tests** for messages.
+- [x] **6.5 Rules + tests** for messages.
 
 ## Phase 7 — Safety & account (Week 10)
 
@@ -82,7 +82,7 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 - [ ] **8.3 Admin Web shell**: ink sidebar with gradient active item, top bar, responsive layout (match `docs/assets/pairup-admin-screens.png`).
 - [ ] **8.4 Admin Mobile shell**: bottom tabs Home / Users / Reports / More.
 - [ ] **8.5 Scheduled Function `aggregateDailyStats`** writing `stats/daily_YYYY-MM-DD`.
-- [ ] **8.6 Admin rules + tests** (only role claims can read reports/admin data).
+- [x] **8.6 Admin rules + tests** (only role claims can read reports/admin data).
 
 ## Phase 9 — Admin extras (Week 13)
 

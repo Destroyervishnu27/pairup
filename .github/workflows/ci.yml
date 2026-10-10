@@ -88,8 +88,8 @@ jobs:
       - run: npm run build
       - run: npm run lint
 
-  rules:
-    name: Security rules
+  emulator-tests:
+    name: Rules and function tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -114,3 +114,12 @@ jobs:
           npx --yes firebase-tools@15 emulators:exec
           --only firestore,storage --project demo-pairup
           "npm --prefix firebase/tests test"
+
+      - run: npm ci
+        working-directory: firebase/functions
+
+      - name: Function trigger tests on the emulator
+        run: >-
+          npx --yes firebase-tools@15 emulators:exec
+          --only firestore --project demo-pairup
+          "npm --prefix firebase/functions test"

@@ -99,6 +99,9 @@ firebase emulators:start
 cd firebase/tests && npm install && cd ../..
 firebase emulators:exec --only firestore,storage --project demo-pairup "npm --prefix firebase/tests test"
 
+# Cloud Function trigger tests (Firestore emulator)
+firebase emulators:exec --only firestore --project demo-pairup "npm --prefix firebase/functions test"
+
 # Deploy rules, indexes and functions
 firebase deploy --only firestore:rules,firestore:indexes,storage,functions
 ```
