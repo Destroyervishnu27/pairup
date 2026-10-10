@@ -71,11 +71,15 @@ class AdminDashboardScreen extends ConsumerWidget {
                   ],
                 )
               else
-                GridView.count(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 1.5,
+                GridView(
+                  // A fixed height keeps the label and number from overflowing
+                  // on narrow phones, whatever the card's width.
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    mainAxisExtent: 108,
+                  ),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   children: cards,
@@ -121,11 +125,17 @@ class _KpiCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AdminCard(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(label, style: PairUpTextStyles.bodyMuted),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: PairUpTextStyles.bodyMuted,
+          ),
           const SizedBox(height: 6),
           FittedBox(
             fit: BoxFit.scaleDown,

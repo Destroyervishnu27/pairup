@@ -57,14 +57,16 @@ class AdminCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: PairUpColors.surface,
+    // A Material, not a decorated box, so list tiles and buttons inside it
+    // can paint their ink.
+    return Material(
+      color: PairUpColors.surface,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: PairUpColors.line),
+        side: const BorderSide(color: PairUpColors.line),
       ),
-      child: child,
+      clipBehavior: Clip.antiAlias,
+      child: Padding(padding: padding, child: child),
     );
   }
 }

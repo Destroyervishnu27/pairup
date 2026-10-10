@@ -79,17 +79,17 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 
 - [x] **8.1 Function `setAdminRole`** (callable, superAdmin only) + script `firebase/functions/scripts/makeSuperAdmin.ts` to set the first superAdmin by email.
 - [x] **8.2 Shared admin screens** in `pairup_shared/lib/src/admin/`: admin login (email/password + role check), dashboard (KPI cards + sign-ups chart), users list/search/detail with suspend/ban/delete, reports queue with filters (Open / In review / Closed) and Ban/Warn/Dismiss actions.
-- [ ] **8.3 Admin Web shell**: ink sidebar with gradient active item, top bar, responsive layout (match `docs/assets/pairup-admin-screens.png`).
-- [ ] **8.4 Admin Mobile shell**: bottom tabs Home / Users / Reports / More.
+- [x] **8.3 Admin Web shell**: ink sidebar with gradient active item, top bar, responsive layout (match `docs/assets/pairup-admin-screens.png`).
+- [x] **8.4 Admin Mobile shell**: bottom tabs Home / Users / Reports / More.
 - [x] **8.5 Scheduled Function `aggregateDailyStats`** writing `stats/daily_YYYY-MM-DD`.
 - [x] **8.6 Admin rules + tests** (only role claims can read reports/admin data).
 
 ## Phase 9 — Admin extras (Week 13)
 
-- [ ] **9.1 Verifications + Photo review** screens (web + mobile).
-- [ ] **9.2 Notifications** (web): send push to all or segment via callable Function `broadcastPush`.
-- [ ] **9.3 Settings** (web): edit `adminSettings/app` (daily like limit, min age, banned words, min app version).
-- [ ] **9.4 Admin users** (web, superAdmin): list admins, assign roles.
+- [x] **9.1 Verifications + Photo review** screens (web + mobile).
+- [x] **9.2 Notifications** (web): send push to all or segment via callable Function `broadcastPush`.
+- [x] **9.3 Settings** (web): edit `adminSettings/app` (daily like limit, min age, banned words, min app version).
+- [x] **9.4 Admin users** (web, superAdmin): list admins, assign roles.
 
 ## Phase 10 — Polish, testing, release (Weeks 14–16)
 

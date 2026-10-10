@@ -38,6 +38,7 @@ dependencies:
   pairup_shared:
     path: ../../shared/pairup_shared
   firebase_core: ^4.15.0
+  go_router: ^18.0.2
 
 dev_dependencies:
   flutter_test:
