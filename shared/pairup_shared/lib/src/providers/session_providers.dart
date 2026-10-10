@@ -1,0 +1,36 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../models/app_user.dart';
+import '../services/auth_repository.dart';
+import 'repository_providers.dart';
+
+part 'session_providers.g.dart';
+
+/// The signed-in Firebase user, or null when signed out.
+@Riverpod(keepAlive: true)
+Stream<User?> authState(Ref ref) => ref.watch(authRepositoryProvider).authStateChanges();
+
+/// Uid of the signed-in user, or null when signed out or still loading.
+@Riverpod(keepAlive: true)
+String? currentUid(Ref ref) => ref.watch(authStateProvider).value?.uid;
+
+/// Public profile of the signed-in user; null before onboarding has created it.
+@Riverpod(keepAlive: true)
+Stream<AppUser?> currentUserProfile(Ref ref) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return Stream.value(null);
+  return ref.watch(userRepositoryProvider).watchUser(uid);
+}
+
+/// Admin role of the signed-in user, read from the id token; null for normal users.
+@Riverpod(keepAlive: true)
+Future<AdminRole?> adminRole(Ref ref) async {
+  if (ref.watch(currentUidProvider) == null) return null;
+  return ref.watch(authRepositoryProvider).adminRole();
+}
+
+/// Public profile of any user, for cards, match lists and chat headers.
+@riverpod
+Stream<AppUser?> userProfile(Ref ref, String uid) =>
+    ref.watch(userRepositoryProvider).watchUser(uid);

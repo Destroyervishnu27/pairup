@@ -19,7 +19,11 @@ abstract class Match with _$Match {
     /// The two uids, sorted.
     @Default(<String>[]) List<String> users,
     @TimestampConverter() DateTime? createdAt,
+    /// Null until the first message is sent.
     String? lastMessage,
+
+    /// Time of the last message; the match Function sets it to [createdAt] at
+    /// first so new matches sort correctly in the list.
     @TimestampConverter() DateTime? lastMessageAt,
 
     /// Unread message count per uid.
@@ -46,7 +50,7 @@ abstract class Match with _$Match {
   int unreadFor(String uid) => unread[uid] ?? 0;
 
   /// No message has been sent yet.
-  bool get isNew => lastMessageAt == null;
+  bool get isNew => lastMessage == null;
 
   bool isTyping(String uid, {DateTime? now}) {
     final typedAt = typing[uid];

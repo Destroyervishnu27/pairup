@@ -17,7 +17,10 @@ T _$identity<T>(T value) => value;
 mixin _$Match {
 
  String get id;/// The two uids, sorted.
- List<String> get users;@TimestampConverter() DateTime? get createdAt; String? get lastMessage;@TimestampConverter() DateTime? get lastMessageAt;/// Unread message count per uid.
+ List<String> get users;@TimestampConverter() DateTime? get createdAt;/// Null until the first message is sent.
+ String? get lastMessage;/// Time of the last message; the match Function sets it to [createdAt] at
+/// first so new matches sort correctly in the list.
+@TimestampConverter() DateTime? get lastMessageAt;/// Unread message count per uid.
  Map<String, int> get unread;/// False after an unmatch; the chat is hidden for both users.
  bool get isActive;/// When each uid last typed.
 @TimestampConverter() Map<String, DateTime> get typing;
@@ -240,7 +243,10 @@ class _Match extends Match {
 }
 
 @override@TimestampConverter() final  DateTime? createdAt;
+/// Null until the first message is sent.
 @override final  String? lastMessage;
+/// Time of the last message; the match Function sets it to [createdAt] at
+/// first so new matches sort correctly in the list.
 @override@TimestampConverter() final  DateTime? lastMessageAt;
 /// Unread message count per uid.
  final  Map<String, int> _unread;

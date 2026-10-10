@@ -16,8 +16,21 @@ export 'src/models/report.dart';
 export 'src/models/swipe.dart';
 
 // Services and repositories — src/services/
+export 'src/services/admin_repository.dart';
+export 'src/services/auth_repository.dart';
+export 'src/services/block_repository.dart';
+export 'src/services/chat_repository.dart';
+export 'src/services/firestore_paths.dart';
+export 'src/services/match_repository.dart';
+export 'src/services/report_repository.dart';
+export 'src/services/storage_repository.dart';
+export 'src/services/swipe_repository.dart';
+export 'src/services/user_repository.dart';
 
 // Riverpod providers — src/providers/
+export 'src/providers/firebase_providers.dart';
+export 'src/providers/repository_providers.dart';
+export 'src/providers/session_providers.dart';
 
 // Theme — src/theme/
 export 'src/theme/pairup_colors.dart';
