@@ -148,13 +148,41 @@ abstract final class Strings {
   static String ageRangeValue(int min, int max) => '$min – $max';
   static const settingsSaveError = 'Your settings could not be saved. Please try again.';
 
+  // It's a Match
+  static const matchTitle = 'It\'s a Match!';
+  static String matchSubtitle(String name) => 'You and $name liked each other';
+  static const matchSubtitleGeneric = 'You liked each other';
+  static const sendMessage = 'Send a message';
+  static const keepSwiping = 'Keep swiping';
+
+  // Matches list
+  static const matchesTitle = 'Matches';
+  static const newMatches = 'New matches';
+  static const messages = 'Messages';
+  static const noConversations = 'Say hi to a new match to start a conversation.';
+  static const matchesError = 'We could not load your matches.';
+  static const matchesEmptyTitle = 'No matches yet';
+  static const matchesEmptyMessage = 'Keep swiping. When someone likes you back, they\'ll show up here.';
+  static const matchesEmptyAction = 'Go to Discover';
+  static const today = 'Today';
+  static const yesterday = 'Yesterday';
+
+  // Chat
+  static const messageHint = 'Type a message…';
+  static const send = 'Send';
+  static const seen = 'Seen';
+  static const online = 'Online';
+  static String isTyping(String name) => '$name is typing…';
+  static String matchedOn(String day) => 'Matched $day';
+  static const viewProfile = 'View profile';
+  static const chatError = 'We could not load this conversation.';
+  static const messageNotSent = 'Your message could not be sent. Please try again.';
+  static const conversationEnded = 'This conversation has ended.';
+
   // Screens built in later tasks
   static const discoverTitle = 'Discover';
-  static const matchesTitle = 'Matches';
   static const profileTitle = 'Profile';
   static const profileDetailTitle = 'Profile';
-  static const matchTitle = 'It\'s a Match!';
-  static const chatTitle = 'Chat';
   static const discoverySettingsTitle = 'Discovery settings';
   static const accountSettingsTitle = 'Account settings';
   static const logOut = 'Log out';

@@ -56,21 +56,21 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 ## Phase 5 — Matching (Week 7)
 
 - [x] **5.1 Function `onSwipeCreated`**: enforce daily like limit, if like/superlike and reverse like exists → create `matches/{id}` in a transaction (idempotent), send FCM to both; superlike → push to target.
-- [ ] **5.2 "It's a Match" screen** like mockup 3 (listen for new matches created while user is swiping).
-- [ ] **5.3 Matches list screen** like mockup 5 (new matches row, conversations sorted by `lastMessageAt`, unread badge).
+- [x] **5.2 "It's a Match" screen** like mockup 3 (listen for new matches created while user is swiping).
+- [x] **5.3 Matches list screen** like mockup 5 (new matches row, conversations sorted by `lastMessageAt`, unread badge).
 - [x] **5.4 Rules + tests** for swipes and matches (clients cannot write matches).
 
 ## Phase 6 — Chat & push (Weeks 8–9)
 
-- [ ] **6.1 Chat screen** like mockup 4: paginated stream (30), gradient sent bubbles, white received bubbles, date separators, "Seen" receipts, typing indicator, send button.
+- [x] **6.1 Chat screen** like mockup 4: paginated stream (30), gradient sent bubbles, white received bubbles, date separators, "Seen" receipts, typing indicator, send button.
 - [x] **6.2 Function `onMessageCreated`**: update lastMessage/lastMessageAt/unread, push to receiver (skip if muted/blocked).
 - [ ] **6.3 FCM in app**: request permission, save/remove tokens, foreground notifications via flutter_local_notifications, tap → open chat/match.
-- [ ] **6.4 Unmatch** (Function or rules-safe update) and hide chat for both.
+- [x] **6.4 Unmatch** (Function or rules-safe update) and hide chat for both.
 - [x] **6.5 Rules + tests** for messages.
 
 ## Phase 7 — Safety & account (Week 10)
 
-- [ ] **7.1 Block + report** UI on profile detail and chat; report reasons list; block hides both ways.
+- [x] **7.1 Block + report** UI on profile detail and chat; report reasons list; block hides both ways.
 - [ ] **7.2 Function `onPhotoUploaded`**: Cloud Vision SafeSearch; flagged → move to review list + hide.
 - [ ] **7.3 Functions `banUser` / `deleteAccount`**: disable/delete Auth user, delete Firestore docs + Storage photos.
 - [ ] **7.4 My profile + Edit profile + Account settings** screens like mockup 6 (completion ring, photo grid, interests, pause, logout, delete account with confirm).
