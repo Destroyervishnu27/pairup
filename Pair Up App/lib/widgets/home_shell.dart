@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
+import '../app/analytics.dart';
 import '../app/router.dart';
 import '../app/strings.dart';
 import '../features/matches/application/matches_providers.dart';
@@ -41,6 +43,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     ref.listen(newMatchProvider, (_, matchId) {
       if (matchId == null) return;
       ref.read(newMatchProvider.notifier).markShown(matchId);
+      ref.read(analyticsProvider).match();
+      HapticFeedback.mediumImpact();
       context.push(Routes.match(matchId));
     });
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pairup_app/app/app.dart';
 import 'package:pairup_app/app/session.dart';
+import 'package:pairup_app/features/notifications/application/push_service.dart';
 import 'package:pairup_app/features/profile/application/photo_picker.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
@@ -108,12 +109,38 @@ class FakeStorageRepository implements StorageRepository {
 Widget testApp({
   required FakeAuthRepository auth,
   SessionStatus status = SessionStatus.signedOut,
+  AdminSettings settings = const AdminSettings(),
 }) {
   return ProviderScope(
     overrides: [
       authRepositoryProvider.overrideWithValue(auth),
       sessionStatusProvider.overrideWithValue(status),
+      appSettingsProvider.overrideWithValue(AsyncData(settings)),
     ],
     child: const PairUpApp(),
   );
 }
+
+/// A device that refuses notification permission, so nothing is registered.
+class NoPushGateway implements PushGateway {
+  @override
+  Future<bool> requestPermission() async => false;
+
+  @override
+  Future<String?> getToken() async => null;
+
+  @override
+  Stream<String> get onTokenRefresh => const Stream.empty();
+
+  @override
+  Stream<ForegroundPush> get onForegroundPush => const Stream.empty();
+
+  @override
+  Stream<Map<String, dynamic>> get onPushTapped => const Stream.empty();
+
+  @override
+  Future<void> show(ForegroundPush push) async {}
+}
+
+/// Replaces the real push gateway, which needs a device, in full-app tests.
+final pushGatewayOverride = pushGatewayProvider.overrideWithValue(NoPushGateway());

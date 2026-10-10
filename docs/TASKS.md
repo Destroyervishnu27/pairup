@@ -93,9 +93,9 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 
 ## Phase 10 — Polish, testing, release (Weeks 14–16)
 
-- [ ] **10.1 Polish**: animations (swipe, match), empty/error states, haptics, app version gate using `minAppVersion`.
-- [ ] **10.2 Crashlytics + Analytics** events: sign_up, profile_complete, swipe, match, message_sent.
-- [ ] **10.3 App Check** in all apps (Play Integrity, App Attest, reCAPTCHA Enterprise for web).
+- [x] **10.1 Polish**: animations (swipe, match), empty/error states, haptics, app version gate using `minAppVersion`.
+- [x] **10.2 Crashlytics + Analytics** events: sign_up, profile_complete, swipe, match, message_sent.
+- [x] **10.3 App Check** in all apps (Play Integrity, App Attest, reCAPTCHA Enterprise for web).
 - [ ] **10.4 Tests**: widget tests for login/discover/chat, integration test of sign-in → swipe → match on emulators, rules tests green.
 - [ ] **10.5 (YOU) Release**: steps for Android keystore + `key.properties`, Play internal testing, App Store Connect + TestFlight, privacy policy URL, data safety form, demo account.
 - [ ] **10.6 Deploy**: `firebase deploy` to prod (rules, indexes, functions), build and deploy admin web to Hosting site `pairup-admin`, tag `v1.0.0` on `main`.

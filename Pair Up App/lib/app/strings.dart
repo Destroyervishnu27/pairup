@@ -5,6 +5,11 @@ abstract final class Strings {
   static const tryAgain = 'Try again';
   static const genericError = 'Something went wrong. Please try again.';
 
+  // Version gate
+  static const updateRequiredTitle = 'Time to update';
+  static const updateRequiredMessage =
+      'This version of PairUp is no longer supported. Update the app from the store to keep going.';
+
   // Tabs
   static const tabDiscover = 'Discover';
   static const tabMatches = 'Matches';

@@ -106,6 +106,36 @@ firebase emulators:exec --only firestore,auth --project demo-pairup "npm --prefi
 firebase deploy --only firestore:rules,firestore:indexes,storage,functions
 ```
 
+If a functions deploy stops with "Cannot determine backend specification. Timeout after 10000", the machine was slow to load the code. Give it longer:
+
+```bash
+FUNCTIONS_DISCOVERY_TIMEOUT=120 firebase deploy --only functions      # Git Bash
+$env:FUNCTIONS_DISCOVERY_TIMEOUT=120; firebase deploy --only functions  # PowerShell
+```
+
+The `onPhotoUploaded` function needs Firebase Storage to be enabled in the project before any functions deploy succeeds.
+
+### First admin
+
+Admins sign in with email and password and need a `role` custom claim (`superAdmin`, `moderator` or `viewer`).
+
+1. In the Firebase console, open **Authentication → Users → Add user** and create the account.
+2. Give it the superAdmin role, once per project:
+
+```bash
+cd firebase/functions
+npx tsx scripts/makeSuperAdmin.ts <email> <projectId>
+```
+
+The script uses Application Default Credentials: run `gcloud auth application-default login` first, or set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account key file (never commit it). After that, a superAdmin adds other admins from **Admin users** in the web panel.
+
+### App Check, Crashlytics and Analytics
+
+- **App Check** is activated in all three apps. Release builds use Play Integrity (Android) and App Attest (iOS). Debug builds use the debug provider: the app prints a debug token on first run, which you register under **App Check → Apps → Manage debug tokens** in the Firebase console.
+- **Admin web** turns App Check on only when it is built with a reCAPTCHA Enterprise site key: `flutter build web --dart-define=ENV=prod --dart-define=RECAPTCHA_SITE_KEY=<key>`.
+- **Crashlytics** reports crashes from release builds of the user app only.
+- **Analytics** records `sign_up`, `profile_complete`, `swipe`, `match` and `message_sent`, with no personal data.
+
 ## Git workflow
 
 - Branches: `main` (release), `develop` (integration), `feature/<name>`, `fix/<name>`.

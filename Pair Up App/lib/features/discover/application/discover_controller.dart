@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
+import '../../../app/analytics.dart';
+
 /// What the Discover screen should show.
 enum DiscoverStatus {
   loading,
@@ -67,18 +69,29 @@ class DiscoverController extends Notifier<DiscoverState> {
 
   @override
   DiscoverState build() {
-    // A change of filters or location starts a fresh search.
-    ref.listen(
-      currentUserProfileProvider.select((profile) {
-        final user = profile.value;
-        return (user?.ageRange, user?.maxDistanceKm, user?.interestedIn, user?.geohash);
-      }),
-      (previous, next) {
-        if (previous != next) reload();
-      },
-    );
+    // A change of filters or location starts a fresh search. Other profile
+    // changes (bio, photos, last active) must not disturb the deck.
+    ref.listen(currentUserProfileProvider.select((profile) => searchKey(profile.value)), (
+      previous,
+      next,
+    ) {
+      if (previous != next) reload();
+    });
     Future.microtask(reload);
     return const DiscoverState();
+  }
+
+  /// Everything about [user] that changes who Discover should show, as one
+  /// comparable value.
+  static String? searchKey(AppUser? user) {
+    if (user == null) return null;
+    return [
+      user.ageRange.min,
+      user.ageRange.max,
+      user.maxDistanceKm,
+      [for (final gender in user.interestedIn) gender.name].join(','),
+      user.geohash,
+    ].join('|');
   }
 
   /// Searches again from scratch.
@@ -157,6 +170,7 @@ class DiscoverController extends Notifier<DiscoverState> {
     final target = state.cards[index].user.id;
     _swipedThisSession.add(target);
     _swipedInDeck++;
+    ref.read(analyticsProvider).swipe(direction.name);
     // Fire and forget: the card has already left the screen. A failed write
     // only means the person may be shown again later.
     ref

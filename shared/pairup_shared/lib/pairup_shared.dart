@@ -63,5 +63,6 @@ export 'src/admin/admin_users_screen.dart';
 export 'src/admin/admin_widgets.dart';
 
 // Utilities — src/utils/
+export 'src/utils/app_version.dart';
 export 'src/utils/converters.dart';
 export 'src/utils/match_id.dart';

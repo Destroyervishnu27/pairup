@@ -82,6 +82,35 @@ void main() {
       expect([for (final card in state.cards) card.user.id], ['bob']);
     });
 
+    test('only filters and location change the search key', () {
+      final key = DiscoverController.searchKey(viewer);
+
+      expect(
+        DiscoverController.searchKey(
+          viewer.copyWith(bio: 'New bio', lastActive: DateTime(2026, 10, 9), photos: ['x.jpg']),
+        ),
+        key,
+        reason: 'edits that do not affect discovery must not restart the deck',
+      );
+      // A fresh but equal list is still the same search.
+      expect(
+        DiscoverController.searchKey(viewer.copyWith(interestedIn: [...viewer.interestedIn])),
+        key,
+      );
+
+      expect(DiscoverController.searchKey(viewer.copyWith(maxDistanceKm: 10)), isNot(key));
+      expect(
+        DiscoverController.searchKey(viewer.copyWith(ageRange: const AgeRange(min: 21, max: 30))),
+        isNot(key),
+      );
+      expect(
+        DiscoverController.searchKey(viewer.copyWith(interestedIn: const [Gender.woman])),
+        isNot(key),
+      );
+      expect(DiscoverController.searchKey(viewer.copyWith(geohash: 'other')), isNot(key));
+      expect(DiscoverController.searchKey(null), isNull);
+    });
+
     test('is empty when nobody matches the filters', () async {
       await save(person('otherWoman', gender: Gender.woman));
       final c = container();

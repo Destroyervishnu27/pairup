@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
+import '../../../app/analytics.dart';
+
 /// State of the location permission step.
 class LocationStepState {
   const LocationStepState({this.isBusy = false, this.failure});
@@ -38,6 +40,7 @@ class LocationController extends Notifier<LocationStepState> {
         exact: location.exact,
       );
       await users.completeProfile(uid);
+      ref.read(analyticsProvider).profileComplete();
       state = const LocationStepState();
       return true;
     } on LocationFailure catch (e) {

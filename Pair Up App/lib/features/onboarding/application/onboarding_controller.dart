@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
+import '../../../app/analytics.dart';
 import '../../../app/constants.dart';
 import '../../profile/application/photo_picker.dart';
 
@@ -215,6 +216,8 @@ class OnboardingController extends Notifier<OnboardingState> {
             interests: state.interests.toList(),
             phone: ref.read(authRepositoryProvider).currentUser?.phoneNumber,
           );
+      // Only the first save is a sign-up; resuming a saved profile is not.
+      if (ref.read(currentUserProfileProvider).value == null) ref.read(analyticsProvider).signUp();
       state = state.copyWith(isSaving: false);
       return true;
     } on Exception {

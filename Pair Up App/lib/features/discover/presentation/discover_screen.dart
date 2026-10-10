@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -94,7 +95,10 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
                 ),
                 onSwipe: (previousIndex, _, direction) {
                   final swipe = _directionFor(direction);
-                  return swipe != null && controller.swipe(previousIndex, swipe);
+                  final accepted = swipe != null && controller.swipe(previousIndex, swipe);
+                  // A light tap confirms the swipe; a refused like gives none.
+                  if (accepted) HapticFeedback.lightImpact();
+                  return accepted;
                 },
                 onEnd: controller.onDeckFinished,
                 cardBuilder: (context, index, _, _) {

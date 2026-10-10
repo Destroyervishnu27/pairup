@@ -55,7 +55,14 @@ class MatchScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 48),
-              _MatchedAvatars(me: me, other: other),
+              // The photos pop in, slightly overshooting, as the screen opens.
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0.6, end: 1),
+                duration: const Duration(milliseconds: 550),
+                curve: Curves.elasticOut,
+                builder: (_, scale, child) => Transform.scale(scale: scale, child: child),
+                child: _MatchedAvatars(me: me, other: other),
+              ),
               const Spacer(flex: 3),
               PairUpGradientButton(
                 label: Strings.sendMessage,

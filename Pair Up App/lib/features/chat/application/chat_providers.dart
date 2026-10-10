@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
+import '../../../app/analytics.dart';
+
 /// How many messages a chat is currently showing; grows as older pages load.
 class ChatPageLimit extends Notifier<int> {
   ChatPageLimit(this.matchId);
@@ -47,6 +49,7 @@ class ChatActions {
       await _ref
           .read(chatRepositoryProvider)
           .sendMessage(matchId: matchId, senderId: uid, text: text);
+      _ref.read(analyticsProvider).messageSent();
       return true;
     } on Exception {
       return false;
