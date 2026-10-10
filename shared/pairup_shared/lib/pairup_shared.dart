@@ -21,6 +21,7 @@ export 'src/services/auth_repository.dart';
 export 'src/services/block_repository.dart';
 export 'src/services/chat_repository.dart';
 export 'src/services/firestore_paths.dart';
+export 'src/services/location_service.dart';
 export 'src/services/match_repository.dart';
 export 'src/services/report_repository.dart';
 export 'src/services/storage_repository.dart';

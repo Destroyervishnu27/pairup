@@ -47,9 +47,59 @@ abstract final class Strings {
   static const errorUserDisabled = 'This account has been disabled.';
   static const errorWrongCredentials = 'Those sign-in details are not correct.';
 
-  // Screens built in later tasks
-  static const onboardingTitle = 'Set up your profile';
+  // Onboarding
+  static const next = 'Next';
+  static const back = 'Back';
+  static String stepOf(int step, int total) => 'Step $step of $total';
+  static const nameDobTitle = 'Let\'s start with the basics';
+  static const nameDobSubtitle = 'Your name and age are shown on your profile.';
+  static const nameLabel = 'First name';
+  static const nameHint = 'Your first name';
+  static const dobLabel = 'Date of birth';
+  static const dobHint = 'Select your date of birth';
+  static const dobPickerHelp = 'Your date of birth';
+  static const dobPrivacy = 'Only your age is shown. Your date of birth stays private.';
+  static const underageMessage = 'You must be 18 or older to use PairUp.';
+  static String ageLine(int age) => 'You are $age';
+  static const genderTitle = 'Who are you, and who would you like to meet?';
+  static const genderLabel = 'I am';
+  static const interestedInLabel = 'Show me';
+  static const genderMan = 'Man';
+  static const genderWoman = 'Woman';
+  static const genderOther = 'Non-binary';
+  static const showMen = 'Men';
+  static const showWomen = 'Women';
+  static const showOther = 'Non-binary people';
+  static const photosTitle = 'Add your photos';
+  static const photosSubtitle =
+      'Add at least 2 photos, up to 6. Hold and drag a photo to reorder; the first one is your main photo.';
+  static const mainPhoto = 'Main';
+  static const cropPhotoTitle = 'Crop photo';
+  static const removePhoto = 'Remove photo';
+  static const aboutTitle = 'Tell people about you';
+  static const bioLabel = 'Bio';
+  static const bioHint = 'A few lines about you (optional)';
+  static const interestsLabel = 'Interests';
+  static String interestsCount(int count, int min, int max) => 'Pick $min to $max · $count selected';
+  static const errorPhotoUpload = 'That photo could not be uploaded. Please try again.';
+  static const errorPhotoTooLarge = 'That photo is too large. Choose one under 5 MB.';
+  static const errorSaveProfile = 'Your profile could not be saved. Please try again.';
+
+  // Location permission
   static const locationTitle = 'Enable location';
+  static const locationHeadline = 'Find people near you';
+  static const locationBody =
+      'PairUp uses your location to show people nearby. Others only ever see a rounded distance, never where you are.';
+  static const allowLocation = 'Allow location';
+  static const openSettings = 'Open settings';
+  static const locationDenied = 'PairUp needs your location to show people nearby.';
+  static const locationDeniedForever =
+      'Location is blocked for PairUp. Turn it on in your phone\'s settings, then come back.';
+  static const locationServiceOff =
+      'Location is turned off on your phone. Turn it on, then come back.';
+  static const locationUnavailable = 'We could not get your location. Please try again.';
+
+  // Screens built in later tasks
   static const discoverTitle = 'Discover';
   static const matchesTitle = 'Matches';
   static const profileTitle = 'Profile';

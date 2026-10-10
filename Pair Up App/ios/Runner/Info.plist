@@ -68,5 +68,11 @@
 		</array>
 		<key>UIStatusBarHidden</key>
 		<false/>
-	</dict>
+		<key>NSLocationWhenInUseUsageDescription</key>
+	<string>PairUp uses your location to show people near you.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>PairUp needs access to your photos so you can add them to your profile.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>PairUp needs the camera so you can take photos for your profile.</string>
+</dict>
 </plist>
