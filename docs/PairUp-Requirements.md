@@ -107,7 +107,7 @@ Custom claims are set from a Cloud Function (`setAdminRole`) that only a superAd
 | Auth | Firebase Authentication | Phone OTP, Google, Apple, admin email |
 | Database | Cloud Firestore | Users, swipes, matches, messages, reports |
 | Media | Firebase Storage | Profile and chat photos |
-| Server logic | Cloud Functions v2 (Node 20, TypeScript) | Match creation, notifications, moderation, admin roles |
+| Server logic | Cloud Functions v2 (Node 22, TypeScript) | Match creation, notifications, moderation, admin roles |
 | Push | Firebase Cloud Messaging | Match and message alerts |
 | Location | geolocator + geoflutterfire_plus | Current location, geohash queries |
 | Security | Firebase App Check | Blocks non-app traffic |

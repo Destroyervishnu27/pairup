@@ -41,7 +41,7 @@ Pair Up App/              Flutter app (android, ios)  — pubspec name: pairup_a
 - Discovery: geolocator + geoflutterfire_plus. Swiping: flutter_card_swiper.
 - Images: image_picker, image_cropper, flutter_image_compress, cached_network_image.
 - Admin web: fl_chart, data_table_2.
-- Cloud Functions: 2nd gen, Node 20, TypeScript, `firebase-functions` v6+, `firebase-admin`, region `asia-south1`.
+- Cloud Functions: 2nd gen, Node 22, TypeScript, `firebase-functions` v6+, `firebase-admin`, region `asia-south1`.
 
 ## Brand / theme — use everywhere, never hard-code hex in apps
 
