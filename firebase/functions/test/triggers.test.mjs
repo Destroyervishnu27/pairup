@@ -277,6 +277,17 @@ describe("onMessageCreated", () => {
     assert.equal(messaging.sent.length, 0);
   });
 
+  test("no push is sent to someone who muted notifications", async () => {
+    const messaging = fakeMessaging();
+    await seedMatch();
+    await db.doc("users/b/private/data").set({fcmTokens: ["token-b"], notificationsMuted: true});
+
+    await handleMessageCreated(db, messaging, {matchId: "a_b", senderId: "a", text: "Hello"});
+
+    assert.equal(messaging.sent.length, 0);
+    assert.equal((await db.doc("matches/a_b").get()).get("unread").b, 1);
+  });
+
   test("an ended match is left untouched", async () => {
     const messaging = fakeMessaging();
     await seedMatch({isActive: false});

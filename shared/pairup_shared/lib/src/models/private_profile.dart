@@ -19,6 +19,9 @@ abstract class PrivateProfile with _$PrivateProfile {
     @GeoPointConverter() GeoPoint? exactLocation,
     @Default(<String>[]) List<String> fcmTokens,
 
+    /// True when the user has switched push notifications off in settings.
+    @Default(false) bool notificationsMuted,
+
     /// Likes sent since [likesResetAt]; maintained by the swipe Function.
     @Default(0) int likesToday,
     @TimestampConverter() DateTime? likesResetAt,

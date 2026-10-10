@@ -80,6 +80,8 @@ export async function broadcastPush(
     ? []
     : await db.getAll(...users.map((doc) => privateRef(db, doc.id)));
   for (const doc of privateDocs) {
+    // People who switched notifications off are left out.
+    if (doc.get("notificationsMuted") === true) continue;
     tokens.push(...((doc.get("fcmTokens") as string[] | undefined) ?? []));
   }
 

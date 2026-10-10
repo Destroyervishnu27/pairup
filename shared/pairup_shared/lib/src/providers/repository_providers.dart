@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../services/account_repository.dart';
 import '../services/admin_repository.dart';
 import '../services/auth_repository.dart';
 import '../services/block_repository.dart';
@@ -50,3 +51,7 @@ LocationService locationService(Ref ref) => LocationService();
 @Riverpod(keepAlive: true)
 DiscoveryRepository discoveryRepository(Ref ref) =>
     DiscoveryRepository(ref.watch(firestoreProvider));
+
+@Riverpod(keepAlive: true)
+AccountRepository accountRepository(Ref ref) =>
+    AccountRepository(ref.watch(firebaseFunctionsProvider));

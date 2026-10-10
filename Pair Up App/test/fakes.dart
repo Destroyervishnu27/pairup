@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pairup_app/app/app.dart';
 import 'package:pairup_app/app/session.dart';
+import 'package:pairup_app/features/profile/application/photo_picker.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
 /// Scriptable [AuthRepository] for widget and controller tests.
@@ -75,6 +76,32 @@ class FakeAuthRepository implements AuthRepository {
 class _NoCredential implements UserCredential {
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+/// Returns a fixed path instead of opening the gallery and cropper.
+class FakePhotoPicker implements PhotoPicker {
+  String? nextPath = '/tmp/photo.jpg';
+
+  @override
+  Future<String?> pickAndCrop() async => nextPath;
+}
+
+/// Pretends to upload photos and records deletions.
+class FakeStorageRepository implements StorageRepository {
+  PhotoUploadFailureReason? nextFailure;
+  final deleted = <String>[];
+  int _count = 0;
+
+  @override
+  Future<String> uploadProfilePhoto({required String uid, required String filePath}) async {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw PhotoUploadFailure(failure);
+    return 'https://example.com/$uid/${++_count}.jpg';
+  }
+
+  @override
+  Future<void> deletePhoto(String downloadUrl) async => deleted.add(downloadUrl);
 }
 
 /// The whole app with Firebase replaced, pinned to the given session [status].

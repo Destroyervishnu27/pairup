@@ -73,7 +73,7 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 - [x] **7.1 Block + report** UI on profile detail and chat; report reasons list; block hides both ways.
 - [x] **7.2 Function `onPhotoUploaded`**: Cloud Vision SafeSearch; flagged → move to review list + hide.
 - [x] **7.3 Functions `banUser` / `deleteAccount`**: disable/delete Auth user, delete Firestore docs + Storage photos.
-- [ ] **7.4 My profile + Edit profile + Account settings** screens like mockup 6 (completion ring, photo grid, interests, pause, logout, delete account with confirm).
+- [x] **7.4 My profile + Edit profile + Account settings** screens like mockup 6 (completion ring, photo grid, interests, pause, logout, delete account with confirm).
 
 ## Phase 8 — Admin core (Weeks 11–12)
 

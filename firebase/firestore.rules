@@ -121,12 +121,14 @@ service cloud.firestore {
         allow read: if isOwner(uid) && docId == 'data';
 
         allow create: if isOwner(uid) && docId == 'data'
-          && request.resource.data.keys().hasOnly(['phone', 'dob', 'exactLocation', 'fcmTokens'])
+          && request.resource.data.keys().hasOnly(
+               ['phone', 'dob', 'exactLocation', 'fcmTokens', 'notificationsMuted'])
           && (!('dob' in request.resource.data) || request.resource.data.dob is timestamp);
 
         allow update: if isOwner(uid) && docId == 'data'
           && request.resource.data.keys().hasOnly(
-               ['phone', 'dob', 'exactLocation', 'fcmTokens', 'likesToday', 'likesResetAt'])
+               ['phone', 'dob', 'exactLocation', 'fcmTokens', 'notificationsMuted', 'likesToday',
+                'likesResetAt'])
           // The like counter belongs to the swipe Function.
           && !changedKeys().hasAny(['likesToday', 'likesResetAt'])
           // A date of birth cannot be changed once it has been set.

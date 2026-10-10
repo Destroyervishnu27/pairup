@@ -14,6 +14,7 @@ import '../features/matches/presentation/match_screen.dart';
 import '../features/matches/presentation/matches_screen.dart';
 import '../features/onboarding/presentation/location_permission_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/profile/presentation/edit_profile_screen.dart';
 import '../features/profile/presentation/my_profile_screen.dart';
 import '../features/settings/presentation/account_settings_screen.dart';
 import '../features/settings/presentation/discovery_settings_screen.dart';
@@ -31,6 +32,7 @@ abstract final class Routes {
   static const discover = '/discover';
   static const matches = '/matches';
   static const profile = '/profile';
+  static const editProfile = '/edit-profile';
   static const discoverySettings = '/settings/discovery';
   static const accountSettings = '/settings/account';
 
@@ -119,6 +121,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const DiscoverySettingsScreen(),
       ),
       GoRoute(path: Routes.accountSettings, builder: (_, _) => const AccountSettingsScreen()),
+      GoRoute(path: Routes.editProfile, builder: (_, _) => const EditProfileScreen()),
     ],
   );
 });

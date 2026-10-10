@@ -22,6 +22,7 @@ _PrivateProfile _$PrivateProfileFromJson(Map<String, dynamic> json) =>
               ?.map((e) => e as String)
               .toList() ??
           const <String>[],
+      notificationsMuted: json['notificationsMuted'] as bool? ?? false,
       likesToday: (json['likesToday'] as num?)?.toInt() ?? 0,
       likesResetAt: _$JsonConverterFromJson<Object, DateTime>(
         json['likesResetAt'],
@@ -41,6 +42,7 @@ Map<String, dynamic> _$PrivateProfileToJson(_PrivateProfile instance) =>
         const GeoPointConverter().toJson,
       ),
       'fcmTokens': instance.fcmTokens,
+      'notificationsMuted': instance.notificationsMuted,
       'likesToday': instance.likesToday,
       'likesResetAt': _$JsonConverterToJson<Object, DateTime>(
         instance.likesResetAt,

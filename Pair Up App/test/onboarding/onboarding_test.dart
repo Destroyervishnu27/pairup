@@ -13,30 +13,6 @@ import 'package:pairup_shared/pairup_shared.dart';
 
 import '../fakes.dart';
 
-class FakePhotoPicker implements PhotoPicker {
-  String? nextPath = '/tmp/photo.jpg';
-
-  @override
-  Future<String?> pickAndCrop() async => nextPath;
-}
-
-class FakeStorageRepository implements StorageRepository {
-  PhotoUploadFailureReason? nextFailure;
-  final deleted = <String>[];
-  int _count = 0;
-
-  @override
-  Future<String> uploadProfilePhoto({required String uid, required String filePath}) async {
-    final failure = nextFailure;
-    nextFailure = null;
-    if (failure != null) throw PhotoUploadFailure(failure);
-    return 'https://example.com/$uid/${++_count}.jpg';
-  }
-
-  @override
-  Future<void> deletePhoto(String downloadUrl) async => deleted.add(downloadUrl);
-}
-
 class FakeLocationService implements LocationService {
   LocationFailureReason? failure;
   int appSettingsOpened = 0;

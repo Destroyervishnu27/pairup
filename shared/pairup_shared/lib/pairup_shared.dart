@@ -16,6 +16,7 @@ export 'src/models/report.dart';
 export 'src/models/swipe.dart';
 
 // Services and repositories — src/services/
+export 'src/services/account_repository.dart';
 export 'src/services/admin_repository.dart';
 export 'src/services/auth_repository.dart';
 export 'src/services/block_repository.dart';

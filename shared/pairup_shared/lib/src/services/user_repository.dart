@@ -155,6 +155,10 @@ class UserRepository {
   Future<void> touchLastActive(String uid) =>
       _user(uid).update({'lastActive': FieldValue.serverTimestamp()});
 
+  /// Switches push notifications off (`true`) or back on (`false`).
+  Future<void> setNotificationsMuted(String uid, {required bool muted}) =>
+      _private(uid).set({'notificationsMuted': muted}, SetOptions(merge: true));
+
   Future<void> addFcmToken(String uid, String token) => _private(uid).set({
     'fcmTokens': FieldValue.arrayUnion([token]),
   }, SetOptions(merge: true));

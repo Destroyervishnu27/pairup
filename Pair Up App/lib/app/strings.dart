@@ -2,7 +2,6 @@
 abstract final class Strings {
   static const appName = 'PairUp';
   static const tagline = 'Find your pair. Level up love.';
-  static const comingSoon = 'This screen is on its way.';
   static const tryAgain = 'Try again';
   static const genericError = 'Something went wrong. Please try again.';
 
@@ -86,7 +85,6 @@ abstract final class Strings {
   static const errorSaveProfile = 'Your profile could not be saved. Please try again.';
 
   // Location permission
-  static const locationTitle = 'Enable location';
   static const locationHeadline = 'Find people near you';
   static const locationBody =
       'PairUp uses your location to show people nearby. Others only ever see a rounded distance, never where you are.';
@@ -179,11 +177,35 @@ abstract final class Strings {
   static const messageNotSent = 'Your message could not be sent. Please try again.';
   static const conversationEnded = 'This conversation has ended.';
 
-  // Screens built in later tasks
-  static const discoverTitle = 'Discover';
+  // My profile and Edit profile
   static const profileTitle = 'Profile';
-  static const profileDetailTitle = 'Profile';
+  static String percentComplete(int percent) => '$percent% complete';
+  static const editProfile = 'Edit profile';
+  static const addPhoto = 'Add photo';
+  static const accountPaused = 'Account paused';
+  static const photosSection = 'Photos';
+  static const photosReorderHint = 'Hold and drag a photo to reorder. The first one is your main photo.';
+  static const minPhotosNotice = 'Your profile needs at least 2 photos.';
+  static const jobLabel = 'Job';
+  static const jobHint = 'What do you do?';
+  static const cityLabel = 'City';
+  static const cityHint = 'Where do you live?';
+  static const save = 'Save';
+
+  // Account settings
+  static const notifications = 'Notifications';
+  static const notificationsHint = 'New matches and messages';
+  static const pauseAccount = 'Pause my account';
+  static const pauseAccountHint = 'Hide me from Discover. Your matches and chats stay.';
+  static const policyComingSoon = 'Available soon';
+  static const deleteAccount = 'Delete account';
+  static const deleteAccountHint = 'Permanently removes your profile, matches and messages';
+  static const deleteAccountTitle = 'Delete your account?';
+  static const deleteAccountMessage =
+      'This permanently deletes your profile, photos, matches and messages. It cannot be undone.';
+  static const deleteAccountConfirm = 'Delete';
+  static const deleteAccountError = 'Your account could not be deleted. Please try again.';
   static const discoverySettingsTitle = 'Discovery settings';
-  static const accountSettingsTitle = 'Account settings';
+  static const accountSettingsTitle = 'Settings';
   static const logOut = 'Log out';
 }

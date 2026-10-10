@@ -29,7 +29,10 @@ export async function sendPushToUser(
 ): Promise<void> {
   try {
     const ref = privateRef(db, uid);
-    const tokens: string[] = (await ref.get()).get("fcmTokens") ?? [];
+    const privateDoc = await ref.get();
+    // The user switched notifications off in the app's settings.
+    if (privateDoc.get("notificationsMuted") === true) return;
+    const tokens: string[] = privateDoc.get("fcmTokens") ?? [];
     if (tokens.length === 0) return;
 
     const response = await messaging.sendEachForMulticast({

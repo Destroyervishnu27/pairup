@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PrivateProfile {
 
- String? get phone;@TimestampConverter() DateTime? get dob;@GeoPointConverter() GeoPoint? get exactLocation; List<String> get fcmTokens;/// Likes sent since [likesResetAt]; maintained by the swipe Function.
+ String? get phone;@TimestampConverter() DateTime? get dob;@GeoPointConverter() GeoPoint? get exactLocation; List<String> get fcmTokens;/// True when the user has switched push notifications off in settings.
+ bool get notificationsMuted;/// Likes sent since [likesResetAt]; maintained by the swipe Function.
  int get likesToday;@TimestampConverter() DateTime? get likesResetAt;
 /// Create a copy of PrivateProfile
 /// with the given fields replaced by the non-null parameter values.
@@ -31,20 +32,20 @@ $PrivateProfileCopyWith<PrivateProfile> get copyWith => _$PrivateProfileCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as PrivateProfile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateProfile&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.dob, _this.dob) || other.dob == _this.dob)&&(identical(other.exactLocation, _this.exactLocation) || other.exactLocation == _this.exactLocation)&&const DeepCollectionEquality().equals(other.fcmTokens, _this.fcmTokens)&&(identical(other.likesToday, _this.likesToday) || other.likesToday == _this.likesToday)&&(identical(other.likesResetAt, _this.likesResetAt) || other.likesResetAt == _this.likesResetAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateProfile&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.dob, _this.dob) || other.dob == _this.dob)&&(identical(other.exactLocation, _this.exactLocation) || other.exactLocation == _this.exactLocation)&&const DeepCollectionEquality().equals(other.fcmTokens, _this.fcmTokens)&&(identical(other.notificationsMuted, _this.notificationsMuted) || other.notificationsMuted == _this.notificationsMuted)&&(identical(other.likesToday, _this.likesToday) || other.likesToday == _this.likesToday)&&(identical(other.likesResetAt, _this.likesResetAt) || other.likesResetAt == _this.likesResetAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PrivateProfile;
-  return Object.hash(runtimeType,_this.phone,_this.dob,_this.exactLocation,const DeepCollectionEquality().hash(_this.fcmTokens),_this.likesToday,_this.likesResetAt);
+  return Object.hash(runtimeType,_this.phone,_this.dob,_this.exactLocation,const DeepCollectionEquality().hash(_this.fcmTokens),_this.notificationsMuted,_this.likesToday,_this.likesResetAt);
 }
 
 @override
 String toString() {
   final _this = this as PrivateProfile;
-  return 'PrivateProfile(phone: ${_this.phone}, dob: ${_this.dob}, exactLocation: ${_this.exactLocation}, fcmTokens: ${_this.fcmTokens}, likesToday: ${_this.likesToday}, likesResetAt: ${_this.likesResetAt})';
+  return 'PrivateProfile(phone: ${_this.phone}, dob: ${_this.dob}, exactLocation: ${_this.exactLocation}, fcmTokens: ${_this.fcmTokens}, notificationsMuted: ${_this.notificationsMuted}, likesToday: ${_this.likesToday}, likesResetAt: ${_this.likesResetAt})';
 }
 
 
@@ -55,7 +56,7 @@ abstract mixin class $PrivateProfileCopyWith<$Res>  {
   factory $PrivateProfileCopyWith(PrivateProfile value, $Res Function(PrivateProfile) _then) = _$PrivateProfileCopyWithImpl;
 @useResult
 $Res call({
- String? phone,@TimestampConverter() DateTime? dob,@GeoPointConverter() GeoPoint? exactLocation, List<String> fcmTokens, int likesToday,@TimestampConverter() DateTime? likesResetAt
+ String? phone,@TimestampConverter() DateTime? dob,@GeoPointConverter() GeoPoint? exactLocation, List<String> fcmTokens, bool notificationsMuted, int likesToday,@TimestampConverter() DateTime? likesResetAt
 });
 
 
@@ -72,13 +73,14 @@ class _$PrivateProfileCopyWithImpl<$Res>
 
 /// Create a copy of PrivateProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phone = freezed,Object? dob = freezed,Object? exactLocation = freezed,Object? fcmTokens = null,Object? likesToday = null,Object? likesResetAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phone = freezed,Object? dob = freezed,Object? exactLocation = freezed,Object? fcmTokens = null,Object? notificationsMuted = null,Object? likesToday = null,Object? likesResetAt = freezed,}) {
   return _then(PrivateProfile(
 phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,dob: freezed == dob ? _self.dob : dob // ignore: cast_nullable_to_non_nullable
 as DateTime?,exactLocation: freezed == exactLocation ? _self.exactLocation : exactLocation // ignore: cast_nullable_to_non_nullable
 as GeoPoint?,fcmTokens: null == fcmTokens ? _self.fcmTokens : fcmTokens // ignore: cast_nullable_to_non_nullable
-as List<String>,likesToday: null == likesToday ? _self.likesToday : likesToday // ignore: cast_nullable_to_non_nullable
+as List<String>,notificationsMuted: null == notificationsMuted ? _self.notificationsMuted : notificationsMuted // ignore: cast_nullable_to_non_nullable
+as bool,likesToday: null == likesToday ? _self.likesToday : likesToday // ignore: cast_nullable_to_non_nullable
 as int,likesResetAt: freezed == likesResetAt ? _self.likesResetAt : likesResetAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
@@ -165,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? phone, @TimestampConverter()  DateTime? dob, @GeoPointConverter()  GeoPoint? exactLocation,  List<String> fcmTokens,  int likesToday, @TimestampConverter()  DateTime? likesResetAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? phone, @TimestampConverter()  DateTime? dob, @GeoPointConverter()  GeoPoint? exactLocation,  List<String> fcmTokens,  bool notificationsMuted,  int likesToday, @TimestampConverter()  DateTime? likesResetAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PrivateProfile() when $default != null:
-return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.likesToday,_that.likesResetAt);case _:
+return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.notificationsMuted,_that.likesToday,_that.likesResetAt);case _:
   return orElse();
 
 }
@@ -186,10 +188,10 @@ return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? phone, @TimestampConverter()  DateTime? dob, @GeoPointConverter()  GeoPoint? exactLocation,  List<String> fcmTokens,  int likesToday, @TimestampConverter()  DateTime? likesResetAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? phone, @TimestampConverter()  DateTime? dob, @GeoPointConverter()  GeoPoint? exactLocation,  List<String> fcmTokens,  bool notificationsMuted,  int likesToday, @TimestampConverter()  DateTime? likesResetAt)  $default,) {final _that = this;
 switch (_that) {
 case _PrivateProfile():
-return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.likesToday,_that.likesResetAt);case _:
+return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.notificationsMuted,_that.likesToday,_that.likesResetAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +208,10 @@ return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? phone, @TimestampConverter()  DateTime? dob, @GeoPointConverter()  GeoPoint? exactLocation,  List<String> fcmTokens,  int likesToday, @TimestampConverter()  DateTime? likesResetAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? phone, @TimestampConverter()  DateTime? dob, @GeoPointConverter()  GeoPoint? exactLocation,  List<String> fcmTokens,  bool notificationsMuted,  int likesToday, @TimestampConverter()  DateTime? likesResetAt)?  $default,) {final _that = this;
 switch (_that) {
 case _PrivateProfile() when $default != null:
-return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.likesToday,_that.likesResetAt);case _:
+return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.notificationsMuted,_that.likesToday,_that.likesResetAt);case _:
   return null;
 
 }
@@ -221,7 +223,7 @@ return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.
 @JsonSerializable()
 
 class _PrivateProfile extends PrivateProfile {
-  const _PrivateProfile({this.phone, @TimestampConverter() this.dob, @GeoPointConverter() this.exactLocation,  List<String> fcmTokens = const <String>[], this.likesToday = 0, @TimestampConverter() this.likesResetAt}): _fcmTokens = fcmTokens,super._();
+  const _PrivateProfile({this.phone, @TimestampConverter() this.dob, @GeoPointConverter() this.exactLocation,  List<String> fcmTokens = const <String>[], this.notificationsMuted = false, this.likesToday = 0, @TimestampConverter() this.likesResetAt}): _fcmTokens = fcmTokens,super._();
   factory _PrivateProfile.fromJson(Map<String, dynamic> json) => _$PrivateProfileFromJson(json);
 
 @override final  String? phone;
@@ -234,6 +236,8 @@ class _PrivateProfile extends PrivateProfile {
   return EqualUnmodifiableListView(_fcmTokens);
 }
 
+/// True when the user has switched push notifications off in settings.
+@override@JsonKey() final  bool notificationsMuted;
 /// Likes sent since [likesResetAt]; maintained by the swipe Function.
 @override@JsonKey() final  int likesToday;
 @override@TimestampConverter() final  DateTime? likesResetAt;
@@ -251,18 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateProfile&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.dob, dob) || other.dob == dob)&&(identical(other.exactLocation, exactLocation) || other.exactLocation == exactLocation)&&const DeepCollectionEquality().equals(other.fcmTokens, _fcmTokens)&&(identical(other.likesToday, likesToday) || other.likesToday == likesToday)&&(identical(other.likesResetAt, likesResetAt) || other.likesResetAt == likesResetAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateProfile&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.dob, dob) || other.dob == dob)&&(identical(other.exactLocation, exactLocation) || other.exactLocation == exactLocation)&&const DeepCollectionEquality().equals(other.fcmTokens, _fcmTokens)&&(identical(other.notificationsMuted, notificationsMuted) || other.notificationsMuted == notificationsMuted)&&(identical(other.likesToday, likesToday) || other.likesToday == likesToday)&&(identical(other.likesResetAt, likesResetAt) || other.likesResetAt == likesResetAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,phone,dob,exactLocation,const DeepCollectionEquality().hash(_fcmTokens),likesToday,likesResetAt);
+    return Object.hash(runtimeType,phone,dob,exactLocation,const DeepCollectionEquality().hash(_fcmTokens),notificationsMuted,likesToday,likesResetAt);
 }
 
 @override
 String toString() {
-    return 'PrivateProfile(phone: $phone, dob: $dob, exactLocation: $exactLocation, fcmTokens: $fcmTokens, likesToday: $likesToday, likesResetAt: $likesResetAt)';
+    return 'PrivateProfile(phone: $phone, dob: $dob, exactLocation: $exactLocation, fcmTokens: $fcmTokens, notificationsMuted: $notificationsMuted, likesToday: $likesToday, likesResetAt: $likesResetAt)';
 }
 
 
@@ -273,7 +277,7 @@ abstract mixin class _$PrivateProfileCopyWith<$Res> implements $PrivateProfileCo
   factory _$PrivateProfileCopyWith(_PrivateProfile value, $Res Function(_PrivateProfile) _then) = __$PrivateProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String? phone,@TimestampConverter() DateTime? dob,@GeoPointConverter() GeoPoint? exactLocation, List<String> fcmTokens, int likesToday,@TimestampConverter() DateTime? likesResetAt
+ String? phone,@TimestampConverter() DateTime? dob,@GeoPointConverter() GeoPoint? exactLocation, List<String> fcmTokens, bool notificationsMuted, int likesToday,@TimestampConverter() DateTime? likesResetAt
 });
 
 
@@ -290,13 +294,14 @@ class __$PrivateProfileCopyWithImpl<$Res>
 
 /// Create a copy of PrivateProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phone = freezed,Object? dob = freezed,Object? exactLocation = freezed,Object? fcmTokens = null,Object? likesToday = null,Object? likesResetAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phone = freezed,Object? dob = freezed,Object? exactLocation = freezed,Object? fcmTokens = null,Object? notificationsMuted = null,Object? likesToday = null,Object? likesResetAt = freezed,}) {
   return _then(_PrivateProfile(
 phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,dob: freezed == dob ? _self.dob : dob // ignore: cast_nullable_to_non_nullable
 as DateTime?,exactLocation: freezed == exactLocation ? _self.exactLocation : exactLocation // ignore: cast_nullable_to_non_nullable
 as GeoPoint?,fcmTokens: null == fcmTokens ? _self._fcmTokens : fcmTokens // ignore: cast_nullable_to_non_nullable
-as List<String>,likesToday: null == likesToday ? _self.likesToday : likesToday // ignore: cast_nullable_to_non_nullable
+as List<String>,notificationsMuted: null == notificationsMuted ? _self.notificationsMuted : notificationsMuted // ignore: cast_nullable_to_non_nullable
+as bool,likesToday: null == likesToday ? _self.likesToday : likesToday // ignore: cast_nullable_to_non_nullable
 as int,likesResetAt: freezed == likesResetAt ? _self.likesResetAt : likesResetAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
