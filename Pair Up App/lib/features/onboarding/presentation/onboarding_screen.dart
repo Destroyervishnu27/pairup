@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
 import '../../../app/router.dart';
+import '../../../app/sign_out.dart';
 import '../../../app/strings.dart';
 import '../application/onboarding_controller.dart';
 import 'steps/about_step.dart';
@@ -59,7 +60,7 @@ class OnboardingScreen extends ConsumerWidget {
           actions: [
             if (isFirstStep)
               TextButton(
-                onPressed: () => ref.read(authRepositoryProvider).signOut(),
+                onPressed: () => ref.read(signOutProvider)(),
                 child: const Text(Strings.logOut),
               ),
           ],

@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:pairup_shared/pairup_shared.dart';
 
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/otp_screen.dart';
@@ -20,6 +19,7 @@ import '../features/settings/presentation/account_settings_screen.dart';
 import '../features/settings/presentation/discovery_settings_screen.dart';
 import '../widgets/home_shell.dart';
 import 'session.dart';
+import 'sign_out.dart';
 
 /// Route paths of the PairUp app.
 abstract final class Routes {
@@ -71,7 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (next == SessionStatus.banned) {
         // Banned users are signed out and told why on the login screen.
         ref.read(bannedNoticeProvider.notifier).show();
-        ref.read(authRepositoryProvider).signOut();
+        ref.read(signOutProvider)();
       }
       status.value = next;
     })

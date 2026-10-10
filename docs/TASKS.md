@@ -64,7 +64,7 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 
 - [x] **6.1 Chat screen** like mockup 4: paginated stream (30), gradient sent bubbles, white received bubbles, date separators, "Seen" receipts, typing indicator, send button.
 - [x] **6.2 Function `onMessageCreated`**: update lastMessage/lastMessageAt/unread, push to receiver (skip if muted/blocked).
-- [ ] **6.3 FCM in app**: request permission, save/remove tokens, foreground notifications via flutter_local_notifications, tap → open chat/match.
+- [x] **6.3 FCM in app**: request permission, save/remove tokens, foreground notifications via flutter_local_notifications, tap → open chat/match.
 - [x] **6.4 Unmatch** (Function or rules-safe update) and hide chat for both.
 - [x] **6.5 Rules + tests** for messages.
 

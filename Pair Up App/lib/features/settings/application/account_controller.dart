@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pairup_shared/pairup_shared.dart';
 
+import '../../../app/sign_out.dart';
+import '../../notifications/application/push_service.dart';
+
 /// Account-level actions from the settings screen. The state is true while a
 /// slow action (log out, delete account) is running.
 class AccountController extends Notifier<bool> {
@@ -26,7 +29,7 @@ class AccountController extends Notifier<bool> {
   Future<void> signOut() async {
     state = true;
     try {
-      await ref.read(authRepositoryProvider).signOut();
+      await ref.read(signOutProvider)();
     } finally {
       state = false;
     }
@@ -37,6 +40,8 @@ class AccountController extends Notifier<bool> {
   Future<bool> deleteAccount() async {
     state = true;
     try {
+      // Stop listening for pushes before the account disappears.
+      await ref.read(pushServiceProvider).unregister();
       await ref.read(accountRepositoryProvider).deleteMyAccount();
       // The Auth user is gone; clear the local session too.
       await ref.read(authRepositoryProvider).signOut();

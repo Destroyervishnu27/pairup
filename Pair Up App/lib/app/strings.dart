@@ -192,6 +192,10 @@ abstract final class Strings {
   static const cityHint = 'Where do you live?';
   static const save = 'Save';
 
+  // Push notifications
+  static const notificationChannelName = 'Matches and messages';
+  static const notificationChannelDescription = 'New matches, messages and super likes';
+
   // Account settings
   static const notifications = 'Notifications';
   static const notificationsHint = 'New matches and messages';

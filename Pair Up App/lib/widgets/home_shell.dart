@@ -6,6 +6,7 @@ import 'package:pairup_shared/pairup_shared.dart';
 import '../app/router.dart';
 import '../app/strings.dart';
 import '../features/matches/application/matches_providers.dart';
+import '../features/notifications/application/push_service.dart';
 
 /// Bottom navigation around the three main tabs: Discover, Matches, Profile.
 ///
@@ -26,7 +27,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     super.initState();
     // Marks the user as recently active, which drives the "Online" label.
     final uid = ref.read(currentUidProvider);
-    if (uid != null) ref.read(userRepositoryProvider).touchLastActive(uid).ignore();
+    if (uid == null) return;
+    ref.read(userRepositoryProvider).touchLastActive(uid).ignore();
+    // Asks for notification permission and saves this device's push token.
+    ref.read(pushServiceProvider).register(uid).ignore();
   }
 
   @override
