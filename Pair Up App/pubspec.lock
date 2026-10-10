@@ -234,7 +234,7 @@ packages:
     source: hosted
     version: "7.0.1"
   firebase_auth:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: firebase_auth
       sha256: "144fa22926b629e797ecc757db5d31b145aeedf6018160296dae945d98a98fb5"

@@ -65,13 +65,13 @@ enum AdminRole {
 }
 
 /// Result of asking Firebase to text a code to a phone number.
-sealed class PhoneVerification {
-  const PhoneVerification();
+sealed class OtpRequestResult {
+  const OtpRequestResult();
 }
 
 /// The SMS was sent; ask the user for the code.
-class PhoneCodeSent extends PhoneVerification {
-  const PhoneCodeSent({required this.verificationId, this.resendToken});
+class OtpSent extends OtpRequestResult {
+  const OtpSent({required this.verificationId, this.resendToken});
 
   final String verificationId;
 
@@ -80,8 +80,8 @@ class PhoneCodeSent extends PhoneVerification {
 }
 
 /// Android read the SMS itself and the user is already signed in.
-class PhoneAutoVerified extends PhoneVerification {
-  const PhoneAutoVerified();
+class OtpAutoVerified extends OtpRequestResult {
+  const OtpAutoVerified();
 }
 
 /// Sign-in with Phone OTP, Google, Apple (users) and email/password (admins).
@@ -102,10 +102,10 @@ class AuthRepository {
 
   /// Sends an OTP to [phoneNumber] (E.164, e.g. `+919876543210`).
   ///
-  /// Completes with [PhoneCodeSent], or [PhoneAutoVerified] when Android signs
+  /// Completes with [OtpSent], or [OtpAutoVerified] when Android signs
   /// the user in without them typing the code.
-  Future<PhoneVerification> verifyPhoneNumber(String phoneNumber, {int? resendToken}) {
-    final completer = Completer<PhoneVerification>();
+  Future<OtpRequestResult> verifyPhoneNumber(String phoneNumber, {int? resendToken}) {
+    final completer = Completer<OtpRequestResult>();
 
     void fail(Object error) {
       if (!completer.isCompleted) completer.completeError(error);
@@ -119,7 +119,7 @@ class AuthRepository {
           verificationCompleted: (credential) async {
             try {
               await _auth.signInWithCredential(credential);
-              if (!completer.isCompleted) completer.complete(const PhoneAutoVerified());
+              if (!completer.isCompleted) completer.complete(const OtpAutoVerified());
             } on FirebaseAuthException catch (e) {
               fail(AuthFailure.fromFirebase(e));
             }
@@ -128,7 +128,7 @@ class AuthRepository {
           codeSent: (verificationId, token) {
             if (!completer.isCompleted) {
               completer.complete(
-                PhoneCodeSent(verificationId: verificationId, resendToken: token),
+                OtpSent(verificationId: verificationId, resendToken: token),
               );
             }
           },

@@ -1,0 +1,92 @@
+import 'package:firebase_auth/firebase_auth.dart' show User, UserCredential;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pairup_app/app/app.dart';
+import 'package:pairup_app/app/session.dart';
+import 'package:pairup_shared/pairup_shared.dart';
+
+/// Scriptable [AuthRepository] for widget and controller tests.
+class FakeAuthRepository implements AuthRepository {
+  /// Thrown by the next sign-in call, then cleared.
+  AuthFailureReason? nextFailure;
+
+  final sentTo = <String>[];
+  final resendTokens = <int?>[];
+  final confirmedCodes = <String>[];
+  int googleSignIns = 0;
+  int appleSignIns = 0;
+  int signOuts = 0;
+
+  void _maybeFail() {
+    final failure = nextFailure;
+    nextFailure = null;
+    if (failure != null) throw AuthFailure(failure);
+  }
+
+  @override
+  User? get currentUser => null;
+
+  @override
+  Stream<User?> authStateChanges() => Stream.value(null);
+
+  @override
+  Future<OtpRequestResult> verifyPhoneNumber(String phoneNumber, {int? resendToken}) async {
+    _maybeFail();
+    sentTo.add(phoneNumber);
+    resendTokens.add(resendToken);
+    return OtpSent(verificationId: 'verification-${sentTo.length}', resendToken: 7);
+  }
+
+  @override
+  Future<UserCredential> confirmOtp({
+    required String verificationId,
+    required String smsCode,
+  }) async {
+    _maybeFail();
+    confirmedCodes.add(smsCode);
+    return _NoCredential();
+  }
+
+  @override
+  Future<UserCredential> signInWithGoogle() async {
+    _maybeFail();
+    googleSignIns++;
+    return _NoCredential();
+  }
+
+  @override
+  Future<UserCredential> signInWithApple() async {
+    _maybeFail();
+    appleSignIns++;
+    return _NoCredential();
+  }
+
+  @override
+  Future<AdminRole> signInAdmin({required String email, required String password}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<AdminRole?> adminRole({bool forceRefresh = false}) async => null;
+
+  @override
+  Future<void> signOut() async => signOuts++;
+}
+
+class _NoCredential implements UserCredential {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+/// The whole app with Firebase replaced, pinned to the given session [status].
+Widget testApp({
+  required FakeAuthRepository auth,
+  SessionStatus status = SessionStatus.signedOut,
+}) {
+  return ProviderScope(
+    overrides: [
+      authRepositoryProvider.overrideWithValue(auth),
+      sessionStatusProvider.overrideWithValue(status),
+    ],
+    child: const PairUpApp(),
+  );
+}
