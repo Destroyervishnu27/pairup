@@ -108,6 +108,7 @@ abstract final class Strings {
   static const discoverEmptyTitle = 'Out of people nearby';
   static const discoverEmptyMessage = 'Try widening your distance or age range.';
   static const discoverEmptyAction = 'Open filters';
+  static const discoverCheckAgain = 'Check again';
   static const pass = 'Pass';
   static const like = 'Like';
   static const superLike = 'Super like';

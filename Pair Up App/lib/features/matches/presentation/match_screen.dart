@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pairup_shared/pairup_shared.dart';
@@ -25,58 +26,62 @@ class MatchScreen extends ConsumerWidget {
 
     void close() => context.canPop() ? context.pop() : context.go(Routes.discover);
 
-    return Scaffold(
-      backgroundColor: PairUpColors.ink,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-          child: Column(
-            children: [
-              const Spacer(flex: 2),
-              ShaderMask(
-                blendMode: BlendMode.srcIn,
-                shaderCallback: (bounds) => PairUpColors.brandGradient.createShader(bounds),
-                child: Text(
-                  Strings.matchTitle,
-                  textAlign: TextAlign.center,
-                  style: PairUpTextStyles.heading.copyWith(
-                    fontSize: 40,
-                    fontStyle: FontStyle.italic,
-                    color: PairUpColors.onBrand,
+    // The screen is dark, so the status bar needs light icons.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: PairUpColors.ink,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+            child: Column(
+              children: [
+                const Spacer(flex: 2),
+                ShaderMask(
+                  blendMode: BlendMode.srcIn,
+                  shaderCallback: (bounds) => PairUpColors.brandGradient.createShader(bounds),
+                  child: Text(
+                    Strings.matchTitle,
+                    textAlign: TextAlign.center,
+                    style: PairUpTextStyles.heading.copyWith(
+                      fontSize: 40,
+                      fontStyle: FontStyle.italic,
+                      color: PairUpColors.onBrand,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                other == null ? Strings.matchSubtitleGeneric : Strings.matchSubtitle(other.name),
-                textAlign: TextAlign.center,
-                style: PairUpTextStyles.body.copyWith(
-                  color: PairUpColors.onBrand.withValues(alpha: 0.85),
+                const SizedBox(height: 16),
+                Text(
+                  other == null ? Strings.matchSubtitleGeneric : Strings.matchSubtitle(other.name),
+                  textAlign: TextAlign.center,
+                  style: PairUpTextStyles.body.copyWith(
+                    color: PairUpColors.onBrand.withValues(alpha: 0.85),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 48),
-              // The photos pop in, slightly overshooting, as the screen opens.
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0.6, end: 1),
-                duration: const Duration(milliseconds: 550),
-                curve: Curves.elasticOut,
-                builder: (_, scale, child) => Transform.scale(scale: scale, child: child),
-                child: _MatchedAvatars(me: me, other: other),
-              ),
-              const Spacer(flex: 3),
-              PairUpGradientButton(
-                label: Strings.sendMessage,
-                onPressed: () => context.pushReplacement(Routes.chat(matchId)),
-              ),
-              const SizedBox(height: 12),
-              PairUpOutlineButton(
-                label: Strings.keepSwiping,
-                foregroundColor: PairUpColors.onBrand,
-                backgroundColor: Colors.transparent,
-                borderColor: PairUpColors.onBrand.withValues(alpha: 0.4),
-                onPressed: close,
-              ),
-            ],
+                const SizedBox(height: 48),
+                // The photos pop in, slightly overshooting, as the screen opens.
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.6, end: 1),
+                  duration: const Duration(milliseconds: 550),
+                  curve: Curves.elasticOut,
+                  builder: (_, scale, child) => Transform.scale(scale: scale, child: child),
+                  child: _MatchedAvatars(me: me, other: other),
+                ),
+                const Spacer(flex: 3),
+                PairUpGradientButton(
+                  label: Strings.sendMessage,
+                  onPressed: () => context.pushReplacement(Routes.chat(matchId)),
+                ),
+                const SizedBox(height: 12),
+                PairUpOutlineButton(
+                  label: Strings.keepSwiping,
+                  foregroundColor: PairUpColors.onBrand,
+                  backgroundColor: Colors.transparent,
+                  borderColor: PairUpColors.onBrand.withValues(alpha: 0.4),
+                  onPressed: close,
+                ),
+              ],
+            ),
           ),
         ),
       ),

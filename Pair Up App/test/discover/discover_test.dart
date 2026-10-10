@@ -241,6 +241,18 @@ void main() {
       expect(find.text(Strings.discoverEmptyAction), findsOneWidget);
     });
 
+    testWidgets('Check again finds someone who joined after the first search', (tester) async {
+      await tester.pumpWidget(wrap(const DiscoverScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.discoverEmptyTitle), findsOneWidget);
+
+      await save(person('Rohan'));
+      await tester.tap(find.text(Strings.discoverCheckAgain));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Rohan, 28'), findsOneWidget);
+    });
+
     testWidgets('discovery settings show the saved filters', (tester) async {
       final profile = viewer.copyWith(
         maxDistanceKm: 30,

@@ -129,6 +129,16 @@ npx tsx scripts/makeSuperAdmin.ts <email> <projectId>
 
 The script uses Application Default Credentials: run `gcloud auth application-default login` first, or set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account key file (never commit it). After that, a superAdmin adds other admins from **Admin users** in the web panel.
 
+### Setting up a new Firebase project
+
+A project created from the command line needs a few things the console normally switches on for you:
+
+- **SMS region:** phone sign-in is refused with "SMS unable to be sent until this region enabled" until India is allowed under **Authentication → Settings → SMS region policy**.
+- **APIs:** enable Firebase Installations, FCM Registration, Firebase Cloud Messaging, Firebase App Check, Cloud Storage for Firebase and Cloud Vision.
+- **Test phone numbers:** dev has `+91 99999 00001` and `+91 99999 00002` with code `123456`, so sign-in can be tested without SMS.
+
+Push notifications also need an up-to-date Google Play services on the phone; an old version fails with `SERVICE_VERSION_UPDATE_REQUIRED` in the device log.
+
 ### App Check, Crashlytics and Analytics
 
 - **App Check** is activated in all three apps. Release builds use Play Integrity (Android) and App Attest (iOS). Debug builds use the debug provider: the app prints a debug token on first run, which you register under **App Check → Apps → Manage debug tokens** in the Firebase console.

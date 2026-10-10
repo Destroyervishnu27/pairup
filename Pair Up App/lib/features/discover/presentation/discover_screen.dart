@@ -69,12 +69,27 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
           retryLabel: Strings.tryAgain,
           onRetry: controller.reload,
         ),
-        DiscoverStatus.empty => EmptyView(
-          title: Strings.discoverEmptyTitle,
-          message: Strings.discoverEmptyMessage,
-          icon: Icons.travel_explore_rounded,
-          actionLabel: Strings.discoverEmptyAction,
-          onAction: () => context.push(Routes.discoverySettings),
+        DiscoverStatus.empty => Column(
+          children: [
+            Expanded(
+              child: EmptyView(
+                title: Strings.discoverEmptyTitle,
+                message: Strings.discoverEmptyMessage,
+                icon: Icons.travel_explore_rounded,
+                actionLabel: Strings.discoverEmptyAction,
+                onAction: () => context.push(Routes.discoverySettings),
+              ),
+            ),
+            // New people may have joined since the last search.
+            Padding(
+              padding: const EdgeInsets.only(bottom: 24),
+              child: TextButton.icon(
+                onPressed: controller.reload,
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text(Strings.discoverCheckAgain),
+              ),
+            ),
+          ],
         ),
         DiscoverStatus.ready => Column(
           children: [
