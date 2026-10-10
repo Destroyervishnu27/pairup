@@ -4,6 +4,7 @@ import '../services/admin_repository.dart';
 import '../services/auth_repository.dart';
 import '../services/block_repository.dart';
 import '../services/chat_repository.dart';
+import '../services/discovery_repository.dart';
 import '../services/location_service.dart';
 import '../services/match_repository.dart';
 import '../services/report_repository.dart';
@@ -45,3 +46,7 @@ AdminRepository adminRepository(Ref ref) =>
 
 @Riverpod(keepAlive: true)
 LocationService locationService(Ref ref) => LocationService();
+
+@Riverpod(keepAlive: true)
+DiscoveryRepository discoveryRepository(Ref ref) =>
+    DiscoveryRepository(ref.watch(firestoreProvider));

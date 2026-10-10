@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../models/admin_settings.dart';
 import '../models/app_user.dart';
+import '../models/private_profile.dart';
 import '../services/auth_repository.dart';
 import 'repository_providers.dart';
 
@@ -34,3 +36,15 @@ Future<AdminRole?> adminRole(Ref ref) async {
 @riverpod
 Stream<AppUser?> userProfile(Ref ref, String uid) =>
     ref.watch(userRepositoryProvider).watchUser(uid);
+
+/// Private data of the signed-in user (like counter, FCM tokens); null when signed out.
+@Riverpod(keepAlive: true)
+Stream<PrivateProfile?> currentPrivateProfile(Ref ref) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return Stream.value(null);
+  return ref.watch(userRepositoryProvider).watchPrivate(uid);
+}
+
+/// App-wide settings: daily like limit, minimum age, minimum app version.
+@Riverpod(keepAlive: true)
+Stream<AdminSettings> appSettings(Ref ref) => ref.watch(adminRepositoryProvider).watchSettings();

@@ -99,6 +99,55 @@ abstract final class Strings {
       'Location is turned off on your phone. Turn it on, then come back.';
   static const locationUnavailable = 'We could not get your location. Please try again.';
 
+  // Discover
+  static const discoverLoading = 'Finding people near you';
+  static const discoverError = 'We could not load people nearby.';
+  static const discoverEmptyTitle = 'Out of people nearby';
+  static const discoverEmptyMessage = 'Try widening your distance or age range.';
+  static const discoverEmptyAction = 'Open filters';
+  static const pass = 'Pass';
+  static const like = 'Like';
+  static const superLike = 'Super like';
+  static const likeLimitReached =
+      'You\'ve reached today\'s like limit. Come back tomorrow for more.';
+  static String kmAway(int km) => '$km km away';
+  static String km(int km) => '$km km';
+
+  // Profile detail
+  static const profileLoadError = 'We could not load this profile.';
+  static const profileUnavailable = 'This profile is no longer available';
+  static const aboutSection = 'About';
+
+  // Safety: report, block, unmatch
+  static const cancel = 'Cancel';
+  static const more = 'More';
+  static const report = 'Report';
+  static const block = 'Block';
+  static const unmatch = 'Unmatch';
+  static const reportTitle = 'Report this person';
+  static const reportSubtitle = 'Your report is private. They won\'t know who sent it.';
+  static const reportDetailsHint = 'Tell us what happened (optional)';
+  static const sendReport = 'Send report';
+  static const reportSent = 'Thanks. Our team will review your report.';
+  static const reasonFakeProfile = 'Fake profile';
+  static const reasonHarassment = 'Harassment';
+  static const reasonSpam = 'Spam';
+  static const reasonExplicitPhoto = 'Explicit photo';
+  static const reasonUnderage = 'Under 18';
+  static const reasonOther = 'Something else';
+  static String blockTitle(String name) => 'Block $name?';
+  static const blockMessage =
+      'You won\'t see each other anywhere in PairUp, and any match between you will end.';
+  static String blockedDone(String name) => '$name has been blocked.';
+  static String unmatchTitle(String name) => 'Unmatch $name?';
+  static const unmatchMessage = 'Your conversation will disappear for both of you.';
+
+  // Discovery settings
+  static const maxDistance = 'Maximum distance';
+  static const ageRange = 'Age range';
+  static String ageRangeValue(int min, int max) => '$min – $max';
+  static const settingsSaveError = 'Your settings could not be saved. Please try again.';
+
   // Screens built in later tasks
   static const discoverTitle = 'Discover';
   static const matchesTitle = 'Matches';

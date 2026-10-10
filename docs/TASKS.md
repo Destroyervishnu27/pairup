@@ -46,12 +46,12 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 
 ## Phase 4 — Discover & swipe (Weeks 5–6)
 
-- [ ] **4.1 Location service**: get position, compute geohash, save to user doc (`geohash`, `geopoint`) and exact location in private.
-- [ ] **4.2 Discovery provider**: geohash query per requirements §10, client filters (age, distance, mutual gender interest), exclude swiped/matched/blocked, batches of 20, prefetch at 5 left.
-- [ ] **4.3 Discover screen** like mockup 2: top bar with logo, card stack with photo bars + tap to change photo, name/age/verified badge/job/distance/chips, pass/super-like/like buttons, swipe gestures, "Out of people nearby" empty state.
-- [ ] **4.4 Profile detail screen** with photo carousel, bio, interests, distance, report/block menu.
-- [ ] **4.5 Discovery settings screen** (distance slider 2–100 km, age range 18–60, show me).
-- [ ] **4.6 Swipe writes** to `users/{uid}/swipes/{target}`; show "daily limit reached" when the Function rejects.
+- [x] **4.1 Location service**: get position, compute geohash, save to user doc (`geohash`, `geopoint`) and exact location in private.
+- [x] **4.2 Discovery provider**: geohash query per requirements §10, client filters (age, distance, mutual gender interest), exclude swiped/matched/blocked, batches of 20, prefetch at 5 left.
+- [x] **4.3 Discover screen** like mockup 2: top bar with logo, card stack with photo bars + tap to change photo, name/age/verified badge/job/distance/chips, pass/super-like/like buttons, swipe gestures, "Out of people nearby" empty state.
+- [x] **4.4 Profile detail screen** with photo carousel, bio, interests, distance, report/block menu.
+- [x] **4.5 Discovery settings screen** (distance slider 2–100 km, age range 18–60, show me).
+- [x] **4.6 Swipe writes** to `users/{uid}/swipes/{target}`; show "daily limit reached" when the Function rejects.
 
 ## Phase 5 — Matching (Week 7)
 

@@ -220,8 +220,8 @@ return $default(_that.phone,_that.dob,_that.exactLocation,_that.fcmTokens,_that.
 /// @nodoc
 @JsonSerializable()
 
-class _PrivateProfile implements PrivateProfile {
-  const _PrivateProfile({this.phone, @TimestampConverter() this.dob, @GeoPointConverter() this.exactLocation,  List<String> fcmTokens = const <String>[], this.likesToday = 0, @TimestampConverter() this.likesResetAt}): _fcmTokens = fcmTokens;
+class _PrivateProfile extends PrivateProfile {
+  const _PrivateProfile({this.phone, @TimestampConverter() this.dob, @GeoPointConverter() this.exactLocation,  List<String> fcmTokens = const <String>[], this.likesToday = 0, @TimestampConverter() this.likesResetAt}): _fcmTokens = fcmTokens,super._();
   factory _PrivateProfile.fromJson(Map<String, dynamic> json) => _$PrivateProfileFromJson(json);
 
 @override final  String? phone;

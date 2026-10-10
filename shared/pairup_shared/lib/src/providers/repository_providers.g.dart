@@ -434,3 +434,51 @@ final class LocationServiceProvider
 }
 
 String _$locationServiceHash() => r'38ada00c14c0c2521e7d291f9897c53df2e7008a';
+
+@ProviderFor(discoveryRepository)
+final discoveryRepositoryProvider = DiscoveryRepositoryProvider._();
+
+final class DiscoveryRepositoryProvider
+    extends
+        $FunctionalProvider<
+          DiscoveryRepository,
+          DiscoveryRepository,
+          DiscoveryRepository
+        >
+    with $Provider<DiscoveryRepository> {
+  DiscoveryRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'discoveryRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$discoveryRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<DiscoveryRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DiscoveryRepository create(Ref ref) {
+    return discoveryRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DiscoveryRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DiscoveryRepository>(value),
+    );
+  }
+}
+
+String _$discoveryRepositoryHash() =>
+    r'ef000d141f73da0e78c23e9534f0f55126e34f31';

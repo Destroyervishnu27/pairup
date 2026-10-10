@@ -253,3 +253,92 @@ final class UserProfileFamily extends $Family
   @override
   String toString() => r'userProfileProvider';
 }
+
+/// Private data of the signed-in user (like counter, FCM tokens); null when signed out.
+
+@ProviderFor(currentPrivateProfile)
+final currentPrivateProfileProvider = CurrentPrivateProfileProvider._();
+
+/// Private data of the signed-in user (like counter, FCM tokens); null when signed out.
+
+final class CurrentPrivateProfileProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<PrivateProfile?>,
+          PrivateProfile?,
+          Stream<PrivateProfile?>
+        >
+    with $FutureModifier<PrivateProfile?>, $StreamProvider<PrivateProfile?> {
+  /// Private data of the signed-in user (like counter, FCM tokens); null when signed out.
+  CurrentPrivateProfileProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentPrivateProfileProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentPrivateProfileHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<PrivateProfile?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<PrivateProfile?> create(Ref ref) {
+    return currentPrivateProfile(ref);
+  }
+}
+
+String _$currentPrivateProfileHash() =>
+    r'0defaecc4beb53407458ff0c20339c5e4c0864e1';
+
+/// App-wide settings: daily like limit, minimum age, minimum app version.
+
+@ProviderFor(appSettings)
+final appSettingsProvider = AppSettingsProvider._();
+
+/// App-wide settings: daily like limit, minimum age, minimum app version.
+
+final class AppSettingsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<AdminSettings>,
+          AdminSettings,
+          Stream<AdminSettings>
+        >
+    with $FutureModifier<AdminSettings>, $StreamProvider<AdminSettings> {
+  /// App-wide settings: daily like limit, minimum age, minimum app version.
+  AppSettingsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appSettingsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appSettingsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<AdminSettings> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<AdminSettings> create(Ref ref) {
+    return appSettings(ref);
+  }
+}
+
+String _$appSettingsHash() => r'063c538336251f807623726b2db688d09862ba87';

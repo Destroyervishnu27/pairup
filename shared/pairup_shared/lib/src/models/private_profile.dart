@@ -11,6 +11,8 @@ part 'private_profile.g.dart';
 /// Never log or print any of these fields.
 @freezed
 abstract class PrivateProfile with _$PrivateProfile {
+  const PrivateProfile._();
+
   const factory PrivateProfile({
     String? phone,
     @TimestampConverter() DateTime? dob,
@@ -26,4 +28,14 @@ abstract class PrivateProfile with _$PrivateProfile {
 
   /// Document id of the single private document.
   static const docId = 'data';
+
+  /// The like counter starts again this long after [likesResetAt].
+  static const likeWindow = Duration(hours: 24);
+
+  /// Likes that count against the limit right now; zero once the window has passed.
+  int likesInWindow({DateTime? now}) {
+    final resetAt = likesResetAt;
+    if (resetAt == null) return 0;
+    return (now ?? DateTime.now()).difference(resetAt) < likeWindow ? likesToday : 0;
+  }
 }

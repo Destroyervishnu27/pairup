@@ -20,6 +20,7 @@ export 'src/services/admin_repository.dart';
 export 'src/services/auth_repository.dart';
 export 'src/services/block_repository.dart';
 export 'src/services/chat_repository.dart';
+export 'src/services/discovery_repository.dart';
 export 'src/services/firestore_paths.dart';
 export 'src/services/location_service.dart';
 export 'src/services/match_repository.dart';
@@ -45,6 +46,7 @@ export 'src/widgets/pairup_chip.dart';
 export 'src/widgets/pairup_gradient_button.dart';
 export 'src/widgets/pairup_logo.dart';
 export 'src/widgets/pairup_outline_button.dart';
+export 'src/widgets/profile_card.dart';
 export 'src/widgets/state_views.dart';
 
 // Shared admin screens — src/admin/
