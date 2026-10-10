@@ -342,3 +342,58 @@ final class AppSettingsProvider
 }
 
 String _$appSettingsHash() => r'063c538336251f807623726b2db688d09862ba87';
+
+/// Drives the admin apps' routing. An account without an admin role is never
+/// `ready`: `AuthRepository.signInAdmin` signs it out again.
+
+@ProviderFor(adminSession)
+final adminSessionProvider = AdminSessionProvider._();
+
+/// Drives the admin apps' routing. An account without an admin role is never
+/// `ready`: `AuthRepository.signInAdmin` signs it out again.
+
+final class AdminSessionProvider
+    extends
+        $FunctionalProvider<
+          AdminSessionStatus,
+          AdminSessionStatus,
+          AdminSessionStatus
+        >
+    with $Provider<AdminSessionStatus> {
+  /// Drives the admin apps' routing. An account without an admin role is never
+  /// `ready`: `AuthRepository.signInAdmin` signs it out again.
+  AdminSessionProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'adminSessionProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$adminSessionHash();
+
+  @$internal
+  @override
+  $ProviderElement<AdminSessionStatus> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AdminSessionStatus create(Ref ref) {
+    return adminSession(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AdminSessionStatus value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AdminSessionStatus>(value),
+    );
+  }
+}
+
+String _$adminSessionHash() => r'f57c2432101f0915d93e05e47b4d78c8c5be1d90';

@@ -13,6 +13,8 @@ abstract final class FirestorePaths {
   static const adminSettings = 'adminSettings';
   static const adminSettingsDoc = 'app';
   static const stats = 'stats';
+  static const photoReviews = 'photoReviews';
+  static const verifications = 'verifications';
 }
 
 /// Region every PairUp Cloud Function runs in.

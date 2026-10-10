@@ -391,7 +391,7 @@ final class AdminRepositoryProvider
   }
 }
 
-String _$adminRepositoryHash() => r'05e07a5d1b198567b99de23737b28aa73561649d';
+String _$adminRepositoryHash() => r'07b2417341afb9fb746a7825b398efa6872d8a67';
 
 @ProviderFor(locationService)
 final locationServiceProvider = LocationServiceProvider._();

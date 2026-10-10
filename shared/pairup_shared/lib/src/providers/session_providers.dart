@@ -48,3 +48,19 @@ Stream<PrivateProfile?> currentPrivateProfile(Ref ref) {
 /// App-wide settings: daily like limit, minimum age, minimum app version.
 @Riverpod(keepAlive: true)
 Stream<AdminSettings> appSettings(Ref ref) => ref.watch(adminRepositoryProvider).watchSettings();
+
+/// Where an admin app stands: still loading, signed out, or signed in with a role.
+enum AdminSessionStatus { loading, signedOut, ready }
+
+/// Drives the admin apps' routing. An account without an admin role is never
+/// `ready`: `AuthRepository.signInAdmin` signs it out again.
+@Riverpod(keepAlive: true)
+AdminSessionStatus adminSession(Ref ref) {
+  final auth = ref.watch(authStateProvider);
+  if (auth.isLoading && !auth.hasValue) return AdminSessionStatus.loading;
+  if (auth.value == null) return AdminSessionStatus.signedOut;
+
+  final role = ref.watch(adminRoleProvider);
+  if (role.isLoading && !role.hasValue) return AdminSessionStatus.loading;
+  return role.value == null ? AdminSessionStatus.signedOut : AdminSessionStatus.ready;
+}

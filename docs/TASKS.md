@@ -78,7 +78,7 @@ Tasks marked **(YOU)** need Vishnu to do something outside VS Code — Claude Co
 ## Phase 8 — Admin core (Weeks 11–12)
 
 - [x] **8.1 Function `setAdminRole`** (callable, superAdmin only) + script `firebase/functions/scripts/makeSuperAdmin.ts` to set the first superAdmin by email.
-- [ ] **8.2 Shared admin screens** in `pairup_shared/lib/src/admin/`: admin login (email/password + role check), dashboard (KPI cards + sign-ups chart), users list/search/detail with suspend/ban/delete, reports queue with filters (Open / In review / Closed) and Ban/Warn/Dismiss actions.
+- [x] **8.2 Shared admin screens** in `pairup_shared/lib/src/admin/`: admin login (email/password + role check), dashboard (KPI cards + sign-ups chart), users list/search/detail with suspend/ban/delete, reports queue with filters (Open / In review / Closed) and Ban/Warn/Dismiss actions.
 - [ ] **8.3 Admin Web shell**: ink sidebar with gradient active item, top bar, responsive layout (match `docs/assets/pairup-admin-screens.png`).
 - [ ] **8.4 Admin Mobile shell**: bottom tabs Home / Users / Reports / More.
 - [x] **8.5 Scheduled Function `aggregateDailyStats`** writing `stats/daily_YYYY-MM-DD`.

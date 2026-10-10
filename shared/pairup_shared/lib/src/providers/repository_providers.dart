@@ -42,8 +42,11 @@ StorageRepository storageRepository(Ref ref) =>
     StorageRepository(ref.watch(firebaseStorageProvider));
 
 @Riverpod(keepAlive: true)
-AdminRepository adminRepository(Ref ref) =>
-    AdminRepository(ref.watch(firestoreProvider), ref.watch(firebaseFunctionsProvider));
+AdminRepository adminRepository(Ref ref) => AdminRepository(
+  ref.watch(firestoreProvider),
+  ref.watch(firebaseFunctionsProvider),
+  ref.watch(firebaseStorageProvider),
+);
 
 @Riverpod(keepAlive: true)
 LocationService locationService(Ref ref) => LocationService();

@@ -11,6 +11,7 @@ export 'src/models/block.dart';
 export 'src/models/daily_stats.dart';
 export 'src/models/match.dart';
 export 'src/models/message.dart';
+export 'src/models/moderation.dart';
 export 'src/models/private_profile.dart';
 export 'src/models/report.dart';
 export 'src/models/swipe.dart';
@@ -31,6 +32,7 @@ export 'src/services/swipe_repository.dart';
 export 'src/services/user_repository.dart';
 
 // Riverpod providers — src/providers/
+export 'src/providers/admin_providers.dart';
 export 'src/providers/firebase_providers.dart';
 export 'src/providers/repository_providers.dart';
 export 'src/providers/session_providers.dart';
@@ -51,6 +53,14 @@ export 'src/widgets/profile_card.dart';
 export 'src/widgets/state_views.dart';
 
 // Shared admin screens — src/admin/
+export 'src/admin/admin_dashboard_screen.dart';
+export 'src/admin/admin_login_screen.dart';
+export 'src/admin/admin_reports_screen.dart';
+export 'src/admin/admin_review_screens.dart';
+export 'src/admin/admin_strings.dart';
+export 'src/admin/admin_user_detail_screen.dart';
+export 'src/admin/admin_users_screen.dart';
+export 'src/admin/admin_widgets.dart';
 
 // Utilities — src/utils/
 export 'src/utils/converters.dart';
