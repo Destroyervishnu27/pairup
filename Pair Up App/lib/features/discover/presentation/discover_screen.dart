@@ -101,6 +101,10 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
                 cardsCount: state.cards.length,
                 numberOfCardsDisplayed: state.cards.length < 2 ? state.cards.length : 2,
                 isLoop: false,
+                // Cards move only with the Pass, Super like and Like buttons; dragging
+                // a card does nothing. Button swipes go through the controller, which
+                // this flag does not block. Taps on the card still change photos.
+                isDisabled: true,
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                 backCardOffset: const Offset(0, 24),
                 allowedSwipeDirection: const AllowedSwipeDirection.only(

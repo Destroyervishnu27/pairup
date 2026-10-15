@@ -57,7 +57,7 @@ The MVP covers login, profiles, swiping, matching, chat and the admin panel.
 | Onboarding | Name, DOB (18+ check), gender, interested in, bio, interests | MVP |
 | Photos | 2–6 photos, reorder, set primary | MVP |
 | Discovery | Card stack filtered by distance, age range, gender preference | MVP |
-| Swipe | Right = like, left = pass, up = super like | MVP |
+| Swipe | Like, Pass and Super like buttons under the card (dragging the card is turned off) | MVP |
 | Match | Mutual like creates a match and a chat room | MVP |
 | Chat | Real-time 1:1 text, read receipts, typing indicator | MVP |
 | Push notifications | New match, new message | MVP |

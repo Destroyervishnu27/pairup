@@ -233,6 +233,24 @@ void main() {
       expect(find.text(Strings.discoverEmptyTitle), findsOneWidget);
     });
 
+    testWidgets('dragging a card does nothing; only the buttons swipe', (tester) async {
+      await save(person('Rohan'));
+      await tester.pumpWidget(wrap(const DiscoverScreen()));
+      await tester.pumpAndSettle();
+
+      for (final offset in const [Offset(500, 0), Offset(-500, 0), Offset(0, -500)]) {
+        await tester.drag(find.text('Rohan, 28'), offset);
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('Rohan, 28'), findsOneWidget);
+      expect((await db.collection('users/viewer/swipes').get()).docs, isEmpty);
+
+      await tester.tap(find.byTooltip(Strings.pass));
+      await tester.pumpAndSettle();
+      expect((await db.doc('users/viewer/swipes/Rohan').get()).data()!['direction'], 'pass');
+    });
+
     testWidgets('Discover shows the empty state when nobody is nearby', (tester) async {
       await tester.pumpWidget(wrap(const DiscoverScreen()));
       await tester.pumpAndSettle();
