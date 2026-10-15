@@ -10,7 +10,7 @@ import '../../matches/application/matches_providers.dart';
 import '../../safety/presentation/safety_actions.dart';
 import '../application/chat_providers.dart';
 
-enum _ChatAction { viewProfile, unmatch, report, block }
+enum _ChatAction { viewProfile, deleteChat, unmatch, report, block }
 
 /// Real-time 1:1 chat with read receipts and a typing indicator.
 class ChatScreen extends ConsumerStatefulWidget {
@@ -71,6 +71,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     switch (action) {
       case _ChatAction.viewProfile:
         await context.push(Routes.userDetail(other.id));
+      case _ChatAction.deleteChat:
+        await _deleteChat(other.name);
       case _ChatAction.report:
         await showReportSheet(context, reportedId: other.id, matchId: _matchId);
       case _ChatAction.unmatch:
@@ -80,6 +82,97 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         final done = await confirmAndBlock(context, ref, blockedId: other.id, name: other.name);
         if (done && navigator.canPop()) navigator.pop();
     }
+  }
+
+  Future<void> _deleteChat(String name) async {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await _confirm(
+      title: Strings.deleteChatTitle,
+      message: Strings.deleteChatMessage(name),
+      action: Strings.delete,
+    );
+    if (!confirmed) return;
+
+    final done = await ref.read(chatActionsProvider).deleteChat(_matchId);
+    messenger.showSnackBar(
+      SnackBar(content: Text(done ? Strings.chatDeleted : Strings.deleteFailed)),
+    );
+    if (done && navigator.canPop()) navigator.pop();
+  }
+
+  /// Long-press options for one message.
+  Future<void> _onMessageLongPress(Message message, String uid) async {
+    final canDeleteForEveryone = message.canDeleteForEveryone(uid);
+    final choice = await showModalBottomSheet<_MessageAction>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.delete_outline_rounded),
+              title: const Text(Strings.deleteForMe),
+              onTap: () => Navigator.of(context).pop(_MessageAction.deleteForMe),
+            ),
+            if (canDeleteForEveryone)
+              ListTile(
+                leading: const Icon(Icons.delete_forever_outlined, color: PairUpColors.error),
+                title: Text(
+                  Strings.deleteForEveryone,
+                  style: PairUpTextStyles.body.copyWith(color: PairUpColors.error),
+                ),
+                onTap: () => Navigator.of(context).pop(_MessageAction.deleteForEveryone),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    final actions = ref.read(chatActionsProvider);
+    bool done;
+    switch (choice) {
+      case _MessageAction.deleteForMe:
+        done = await actions.deleteForMe(_matchId, message);
+      case _MessageAction.deleteForEveryone:
+        final confirmed = await _confirm(
+          title: Strings.deleteForEveryoneTitle,
+          message: Strings.deleteForEveryoneMessage,
+          action: Strings.delete,
+        );
+        if (!confirmed) return;
+        done = await actions.deleteForEveryone(_matchId, message);
+    }
+    if (!done) messenger.showSnackBar(const SnackBar(content: Text(Strings.deleteFailed)));
+  }
+
+  Future<bool> _confirm({
+    required String title,
+    required String message,
+    required String action,
+  }) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text(Strings.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            style: TextButton.styleFrom(foregroundColor: PairUpColors.error),
+            child: Text(action),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
   }
 
   @override
@@ -158,6 +251,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   value: _ChatAction.viewProfile,
                   child: Text(Strings.viewProfile),
                 ),
+                const PopupMenuItem(value: _ChatAction.deleteChat, child: Text(Strings.deleteChat)),
                 if (isActive)
                   const PopupMenuItem(value: _ChatAction.unmatch, child: Text(Strings.unmatch)),
                 const PopupMenuItem(value: _ChatAction.report, child: Text(Strings.report)),
@@ -180,12 +274,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 ),
                 data: (list) => _MessageList(
                   controller: _scroll,
-                  messages: list,
+                  // Messages deleted for me, or sent before I deleted the chat, are hidden.
+                  messages: [
+                    for (final message in list)
+                      if (uid != null &&
+                          message.isVisibleTo(uid) &&
+                          (match == null || match.isAfterClearFor(uid, message)))
+                        message,
+                  ],
                   uid: uid ?? '',
                   otherUid: otherUid ?? '',
                   matchedAt: match?.createdAt,
-                  // The whole conversation is loaded when it is shorter than the page.
-                  showMatchedHeader: list.length < ref.watch(chatPageLimitProvider(_matchId)),
+                  // The whole conversation is loaded when it is shorter than the page,
+                  // and the "Matched" line only makes sense if the chat was never deleted.
+                  showMatchedHeader:
+                      list.length < ref.watch(chatPageLimitProvider(_matchId)) &&
+                      !(match?.clearedAt.containsKey(uid) ?? false),
+                  onLongPress: uid == null ? null : (message) => _onMessageLongPress(message, uid),
                 ),
               ),
             ),
@@ -226,6 +331,7 @@ class _MessageList extends StatelessWidget {
     required this.otherUid,
     required this.matchedAt,
     required this.showMatchedHeader,
+    required this.onLongPress,
   });
 
   final ScrollController controller;
@@ -236,6 +342,7 @@ class _MessageList extends StatelessWidget {
   final String otherUid;
   final DateTime? matchedAt;
   final bool showMatchedHeader;
+  final ValueChanged<Message>? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -262,14 +369,20 @@ class _MessageList extends StatelessWidget {
         // A separator goes above the first message of each day.
         final startsDay =
             sentAt != null &&
-            (index == messages.length - 1 || (older != null && !TimeFormat.isSameDay(sentAt, older)));
+            (index == messages.length - 1 ||
+                (older != null && !TimeFormat.isSameDay(sentAt, older)));
         final isMine = message.senderId == uid;
 
         return Column(
           children: [
             if (startsDay && !(hasHeader && index == messages.length - 1))
               _Separator(TimeFormat.day(sentAt)),
-            _Bubble(message: message, isMine: isMine),
+            GestureDetector(
+              onLongPress: onLongPress == null || message.id.isEmpty
+                  ? null
+                  : () => onLongPress!(message),
+              child: _Bubble(message: message, isMine: isMine),
+            ),
             if (index == lastSentIndex && message.isReadBy(otherUid))
               Align(
                 alignment: Alignment.centerRight,
@@ -320,6 +433,7 @@ class _Bubble extends StatelessWidget {
   Widget build(BuildContext context) {
     const round = Radius.circular(18);
     const tail = Radius.circular(4);
+    final deleted = message.deletedForEveryone;
 
     return Align(
       alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
@@ -328,9 +442,10 @@ class _Bubble extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 3),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          gradient: isMine ? PairUpColors.brandGradient : null,
-          color: isMine ? null : PairUpColors.surface,
-          border: isMine ? null : Border.all(color: PairUpColors.line),
+          // A deleted message keeps its place but loses its colour on both sides.
+          gradient: isMine && !deleted ? PairUpColors.brandGradient : null,
+          color: isMine && !deleted ? null : PairUpColors.surface,
+          border: isMine && !deleted ? null : Border.all(color: PairUpColors.line),
           borderRadius: BorderRadius.only(
             topLeft: round,
             topRight: round,
@@ -338,16 +453,35 @@ class _Bubble extends StatelessWidget {
             bottomRight: isMine ? tail : round,
           ),
         ),
-        child: Text(
-          message.text,
-          style: PairUpTextStyles.body.copyWith(
-            color: isMine ? PairUpColors.onBrand : PairUpColors.ink,
-          ),
-        ),
+        child: deleted
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.block_rounded, size: 16, color: PairUpColors.muted),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      Strings.messageDeleted,
+                      style: PairUpTextStyles.body.copyWith(
+                        color: PairUpColors.muted,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Text(
+                message.text,
+                style: PairUpTextStyles.body.copyWith(
+                  color: isMine ? PairUpColors.onBrand : PairUpColors.ink,
+                ),
+              ),
       ),
     );
   }
 }
+
+enum _MessageAction { deleteForMe, deleteForEveryone }
 
 class _InputBar extends StatelessWidget {
   const _InputBar({required this.controller, required this.onChanged, required this.onSend});

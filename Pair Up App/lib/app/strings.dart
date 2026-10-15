@@ -182,6 +182,18 @@ abstract final class Strings {
   static const chatError = 'We could not load this conversation.';
   static const messageNotSent = 'Your message could not be sent. Please try again.';
   static const conversationEnded = 'This conversation has ended.';
+  static const messageDeleted = 'This message was deleted';
+  static const deleteForMe = 'Delete for me';
+  static const deleteForEveryone = 'Delete for everyone';
+  static const deleteForEveryoneTitle = 'Delete for everyone?';
+  static const deleteForEveryoneMessage = 'This message will be removed for both of you.';
+  static const delete = 'Delete';
+  static const deleteChat = 'Delete chat';
+  static const deleteChatTitle = 'Delete this chat?';
+  static String deleteChatMessage(String name) =>
+      'The conversation is removed for you only. $name still sees it, and a new message brings the chat back.';
+  static const chatDeleted = 'Chat deleted.';
+  static const deleteFailed = 'That could not be deleted. Please try again.';
 
   // My profile and Edit profile
   static const profileTitle = 'Profile';

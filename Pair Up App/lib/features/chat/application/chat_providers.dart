@@ -67,6 +67,46 @@ class ChatActions {
     _ref.read(matchRepositoryProvider).setTyping(matchId: matchId, uid: uid).ignore();
   }
 
+  /// Hides [message] for the signed-in user only. Returns false on failure.
+  Future<bool> deleteForMe(String matchId, Message message) async {
+    final uid = _uid;
+    if (uid == null) return false;
+    try {
+      await _ref
+          .read(chatRepositoryProvider)
+          .deleteForMe(matchId: matchId, messageId: message.id, uid: uid);
+      return true;
+    } on Exception {
+      return false;
+    }
+  }
+
+  /// Deletes the user's own [message] for both people. Returns false on failure.
+  Future<bool> deleteForEveryone(String matchId, Message message) async {
+    final uid = _uid;
+    if (uid == null || !message.canDeleteForEveryone(uid)) return false;
+    try {
+      await _ref
+          .read(chatRepositoryProvider)
+          .deleteForEveryone(matchId: matchId, messageId: message.id);
+      return true;
+    } on Exception {
+      return false;
+    }
+  }
+
+  /// Deletes the whole conversation for the signed-in user only.
+  Future<bool> deleteChat(String matchId) async {
+    final uid = _uid;
+    if (uid == null) return false;
+    try {
+      await _ref.read(matchRepositoryProvider).clearChat(matchId: matchId, uid: uid);
+      return true;
+    } on Exception {
+      return false;
+    }
+  }
+
   /// Marks everything the user can see as read: message receipts and the badge.
   Future<void> markRead(Match match, List<Message> messages) async {
     final uid = _uid;

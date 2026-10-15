@@ -261,4 +261,106 @@ void main() {
       expect((await db.doc('matches/$matchId').get()).data()!['isActive'], isFalse);
     });
   });
+
+
+  group('deleting', () {
+    const matchId = 'aanya_me';
+
+    testWidgets('long-pressing my message offers both options; for everyone clears it', (
+      tester,
+    ) async {
+      await saveMatch('aanya', lastMessage: 'Oops');
+      await saveMessage(matchId, 'm1', 'me', 'Oops', 13);
+      await tester.pumpWidget(wrap(const ChatScreen(matchId: matchId)));
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Oops'));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.deleteForMe), findsOneWidget);
+      expect(find.text(Strings.deleteForEveryone), findsOneWidget);
+
+      await tester.tap(find.text(Strings.deleteForEveryone));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.deleteForEveryoneTitle), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, Strings.delete));
+      await tester.pumpAndSettle();
+
+      final saved = (await db.doc('matches/$matchId/messages/m1').get()).data()!;
+      expect(saved['deletedForEveryone'], isTrue);
+      expect(saved['text'], isEmpty);
+      expect(find.text(Strings.messageDeleted), findsOneWidget);
+      expect(find.text('Oops'), findsNothing);
+    });
+
+    testWidgets('a received message can only be deleted for me, and then disappears', (
+      tester,
+    ) async {
+      await saveMatch('aanya', lastMessage: 'Hi');
+      await saveMessage(matchId, 'm1', 'aanya', 'Hi there', 13);
+      await tester.pumpWidget(wrap(const ChatScreen(matchId: matchId)));
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Hi there'));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.deleteForEveryone), findsNothing);
+
+      await tester.tap(find.text(Strings.deleteForMe));
+      await tester.pumpAndSettle();
+
+      expect(
+        (await db.doc('matches/$matchId/messages/m1').get()).data()!['deletedFor'],
+        ['me'],
+      );
+      expect(find.text('Hi there'), findsNothing);
+    });
+
+    testWidgets('a message deleted for everyone shows as deleted to the other person', (
+      tester,
+    ) async {
+      await saveMatch('aanya', lastMessage: 'This message was deleted');
+      await saveMessage(matchId, 'm1', 'aanya', '', 13);
+      await db.doc('matches/$matchId/messages/m1').update({'deletedForEveryone': true});
+      await tester.pumpWidget(wrap(const ChatScreen(matchId: matchId)));
+      await tester.pumpAndSettle();
+
+      expect(find.text(Strings.messageDeleted), findsOneWidget);
+    });
+
+    testWidgets('Delete chat clears the conversation for me after confirmation', (tester) async {
+      await saveMatch('aanya', lastMessage: 'Hi', unread: 1);
+      await saveMessage(matchId, 'm1', 'aanya', 'Hi there', 13);
+      await tester.pumpWidget(wrap(const ChatScreen(matchId: matchId)));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip(Strings.more));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(Strings.deleteChat));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.deleteChatTitle), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, Strings.delete));
+      await tester.pumpAndSettle();
+
+      final match = (await db.doc('matches/$matchId').get()).data()!;
+      expect((match['clearedAt'] as Map).keys, ['me']);
+      expect(match['isActive'], isTrue);
+      expect(find.text('Hi there'), findsNothing);
+    });
+
+    testWidgets('the Matches list hides a deleted chat until a newer message', (tester) async {
+      await saveMatch('aanya', lastMessage: 'Old news', lastMessageAt: DateTime(2026, 10, 9, 10));
+      await db.doc('matches/$matchId').update({
+        'clearedAt': {'me': Timestamp.fromDate(DateTime(2026, 10, 9, 11))},
+      });
+      await tester.pumpWidget(wrap(const MatchesScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text('Old news'), findsNothing);
+
+      await db.doc('matches/$matchId').update({
+        'lastMessage': 'Are you there?',
+        'lastMessageAt': Timestamp.fromDate(DateTime(2026, 10, 9, 12)),
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('Are you there?'), findsOneWidget);
+    });
+  });
 }

@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../utils/converters.dart';
+import 'message.dart';
 
 part 'match.freezed.dart';
 part 'match.g.dart';
@@ -34,6 +35,10 @@ abstract class Match with _$Match {
 
     /// When each uid last typed.
     @TimestampConverter() @Default(<String, DateTime>{}) Map<String, DateTime> typing,
+
+    /// When each uid deleted the chat for themselves. Messages up to then are
+    /// hidden for that uid only; a newer message brings the chat back.
+    @TimestampConverter() @Default(<String, DateTime>{}) Map<String, DateTime> clearedAt,
   }) = _Match;
 
   factory Match.fromJson(Map<String, dynamic> json) => _$MatchFromJson(json);
@@ -48,6 +53,22 @@ abstract class Match with _$Match {
   String otherUid(String myUid) => users.firstWhere((uid) => uid != myUid, orElse: () => '');
 
   int unreadFor(String uid) => unread[uid] ?? 0;
+
+  /// Whether [uid] deleted this chat and nothing new has been said since.
+  bool isHiddenFor(String uid) {
+    final cleared = clearedAt[uid];
+    if (cleared == null) return false;
+    final last = lastMessageAt;
+    return last == null || !last.isAfter(cleared);
+  }
+
+  /// Whether [message] was sent after [uid] last deleted the chat.
+  bool isAfterClearFor(String uid, Message message) {
+    final cleared = clearedAt[uid];
+    final sentAt = message.createdAt;
+    // A message still waiting for its server time is brand new.
+    return cleared == null || sentAt == null || sentAt.isAfter(cleared);
+  }
 
   /// No message has been sent yet.
   bool get isNew => lastMessage == null;

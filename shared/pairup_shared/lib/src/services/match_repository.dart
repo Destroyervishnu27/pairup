@@ -50,6 +50,16 @@ class MatchRepository {
     });
   }
 
+  /// Deletes the conversation for [uid] only: earlier messages are hidden for
+  /// them and the chat leaves their list until a new message arrives. The
+  /// match itself stays; to end it for both, use [unmatch].
+  Future<void> clearChat({required String matchId, required String uid}) {
+    return _matches.doc(matchId).update({
+      'clearedAt.$uid': FieldValue.serverTimestamp(),
+      'unread.$uid': 0,
+    });
+  }
+
   /// Ends the match; the chat disappears for both users.
   Future<void> unmatch(String matchId) => _matches.doc(matchId).update({'isActive': false});
 }

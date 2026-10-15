@@ -247,8 +247,8 @@ The go_router redirect checks `authStateChanges()` and the user's `profileComple
 | `users` | uid | name, age, gender, interestedIn[], bio, interests[], photos[], job?, city?, geohash, geopoint, ageRange {min,max}, maxDistanceKm, profileComplete, isActive, isVerified, isBanned, lastActive, createdAt |
 | `users/{uid}/private/data` | `data` | phone, dob, exactLocation, fcmTokens[], notificationsMuted, likesToday, likesResetAt |
 | `users/{uid}/swipes` | targetUid | direction (like / pass / superlike), createdAt |
-| `matches` | uidA_uidB (sorted) | users[2], createdAt, lastMessage, lastMessageAt, unread {uid: count}, isActive, typing {uid: timestamp} |
-| `matches/{id}/messages` | auto | senderId, text, imageUrl?, createdAt, readBy[] |
+| `matches` | uidA_uidB (sorted) | users[2], createdAt, lastMessage, lastMessageAt, unread {uid: count}, isActive, typing {uid: timestamp}, clearedAt {uid: timestamp} (chat deleted for that user) |
+| `matches/{id}/messages` | auto | senderId, text, imageUrl?, createdAt, readBy[], deletedFor[] (hidden for those uids), deletedForEveryone (sender removed it; text cleared) |
 | `reports` | auto | reporterId, reportedId, reason, details, matchId?, status (open / inReview / closed), action, handledBy, createdAt |
 | `blocks` | blockerUid_blockedUid | blockerId, blockedId, createdAt |
 | `adminSettings` | `app` | dailyLikeLimit, minAge, bannedWords[], minAppVersion |

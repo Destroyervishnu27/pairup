@@ -31,6 +31,11 @@ _Match _$MatchFromJson(Map<String, dynamic> json) => _Match(
         (k, e) => MapEntry(k, const TimestampConverter().fromJson(e as Object)),
       ) ??
       const <String, DateTime>{},
+  clearedAt:
+      (json['clearedAt'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, const TimestampConverter().fromJson(e as Object)),
+      ) ??
+      const <String, DateTime>{},
 );
 
 Map<String, dynamic> _$MatchToJson(_Match instance) => <String, dynamic>{
@@ -48,6 +53,9 @@ Map<String, dynamic> _$MatchToJson(_Match instance) => <String, dynamic>{
   'unread': instance.unread,
   'isActive': instance.isActive,
   'typing': instance.typing.map(
+    (k, e) => MapEntry(k, const TimestampConverter().toJson(e)),
+  ),
+  'clearedAt': instance.clearedAt.map(
     (k, e) => MapEntry(k, const TimestampConverter().toJson(e)),
   ),
 };

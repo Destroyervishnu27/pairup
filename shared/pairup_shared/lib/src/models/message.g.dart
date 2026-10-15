@@ -18,6 +18,12 @@ _Message _$MessageFromJson(Map<String, dynamic> json) => _Message(
   readBy:
       (json['readBy'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const <String>[],
+  deletedFor:
+      (json['deletedFor'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  deletedForEveryone: json['deletedForEveryone'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$MessageToJson(_Message instance) => <String, dynamic>{
@@ -30,6 +36,8 @@ Map<String, dynamic> _$MessageToJson(_Message instance) => <String, dynamic>{
     const TimestampConverter().toJson,
   ),
   'readBy': instance.readBy,
+  'deletedFor': instance.deletedFor,
+  'deletedForEveryone': instance.deletedForEveryone,
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(

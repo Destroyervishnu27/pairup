@@ -66,3 +66,32 @@ export async function handleMessageCreated(
   });
   return "notified";
 }
+
+/** Preview shown in the match list when the last message was deleted for everyone. */
+export const DELETED_MESSAGE_PREVIEW = "This message was deleted";
+
+export interface MessageUpdateEvent {
+  matchId: string;
+  messageId: string;
+  wasDeletedForEveryone: unknown;
+  isDeletedForEveryone: unknown;
+}
+
+/**
+ * A message changed. When its sender deleted it for everyone and it is the
+ * newest message, the match's preview stops showing the deleted text.
+ * Returns true when the preview was replaced.
+ */
+export async function handleMessageUpdated(
+  db: Firestore,
+  event: MessageUpdateEvent,
+): Promise<boolean> {
+  if (event.wasDeletedForEveryone === true || event.isDeletedForEveryone !== true) return false;
+
+  const matchRef = db.doc(`${MATCHES}/${event.matchId}`);
+  const newest = await matchRef.collection("messages").orderBy("createdAt", "desc").limit(1).get();
+  if (newest.empty || newest.docs[0].id !== event.messageId) return false;
+
+  await matchRef.update({lastMessage: DELETED_MESSAGE_PREVIEW});
+  return true;
+}

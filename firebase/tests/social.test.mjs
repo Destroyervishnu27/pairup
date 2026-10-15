@@ -124,6 +124,23 @@ describe("matches", () => {
     await assertFails(updateDoc(doc(db, "matches/alice_bob"), {"typing.bob": serverTimestamp()}));
   });
 
+  test("a user can delete the chat for themselves only", async () => {
+    await seed(env, {"matches/alice_bob": match()});
+    const db = dbAs(env, "alice");
+    await assertSucceeds(
+      updateDoc(doc(db, "matches/alice_bob"), {
+        "clearedAt.alice": serverTimestamp(),
+        "unread.alice": 0,
+      }),
+    );
+    await assertFails(
+      updateDoc(doc(db, "matches/alice_bob"), {"clearedAt.bob": serverTimestamp()}),
+    );
+    await assertFails(
+      updateDoc(doc(db, "matches/alice_bob"), {"clearedAt.alice": new Date(0)}),
+    );
+  });
+
   test("a user can unmatch but not re-match or edit the summary", async () => {
     await seed(env, {"matches/alice_bob": match()});
     const db = dbAs(env, "alice");
@@ -207,6 +224,37 @@ describe("matches/{id}/messages", () => {
     );
     await assertFails(
       updateDoc(doc(db, "matches/alice_bob/messages/m1"), {readBy: arrayUnion("alice")}),
+    );
+  });
+
+  test("anyone in the chat can hide a message for themselves only", async () => {
+    await seed(env, {"matches/alice_bob/messages/m1": {senderId: "alice", text: "Hi", readBy: []}});
+    const bob = dbAs(env, "bob");
+    await assertSucceeds(
+      updateDoc(doc(bob, "matches/alice_bob/messages/m1"), {deletedFor: arrayUnion("bob")}),
+    );
+    await assertFails(
+      updateDoc(doc(bob, "matches/alice_bob/messages/m1"), {deletedFor: arrayUnion("alice")}),
+    );
+    await assertFails(
+      updateDoc(doc(dbAs(env, "carol"), "matches/alice_bob/messages/m1"), {
+        deletedFor: arrayUnion("carol"),
+      }),
+    );
+  });
+
+  test("only the sender can delete a message for everyone, and the text must go", async () => {
+    await seed(env, {"matches/alice_bob/messages/m1": {senderId: "alice", text: "Hi", readBy: []}});
+    const forEveryone = {deletedForEveryone: true, text: ""};
+    await assertFails(updateDoc(doc(dbAs(env, "bob"), "matches/alice_bob/messages/m1"), forEveryone));
+    await assertFails(
+      updateDoc(doc(dbAs(env, "alice"), "matches/alice_bob/messages/m1"), {
+        deletedForEveryone: true,
+        text: "edited instead",
+      }),
+    );
+    await assertSucceeds(
+      updateDoc(doc(dbAs(env, "alice"), "matches/alice_bob/messages/m1"), forEveryone),
     );
   });
 

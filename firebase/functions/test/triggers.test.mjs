@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {beforeEach, describe, test} from "node:test";
 import {initializeApp} from "firebase-admin/app";
 import {Timestamp, getFirestore} from "firebase-admin/firestore";
-import {handleMessageCreated} from "../lib/messages.js";
+import {DELETED_MESSAGE_PREVIEW, handleMessageCreated, handleMessageUpdated} from "../lib/messages.js";
 import {handleSwipeCreated} from "../lib/swipes.js";
 
 assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Run these tests through the Firestore emulator");
@@ -314,5 +314,47 @@ describe("onMessageCreated", () => {
 
     assert.equal(outcome, "ignored");
     assert.deepEqual((await db.doc("matches/a_b").get()).get("unread"), {a: 0, b: 0});
+  });
+});
+
+describe("onMessageUpdated", () => {
+  async function seedChat() {
+    await db.doc("matches/a_b").set({users: ["a", "b"], isActive: true, lastMessage: "second"});
+    await db.doc("matches/a_b/messages/m1").set({
+      senderId: "a",
+      text: "first",
+      createdAt: Timestamp.fromDate(new Date("2026-10-10T10:00:00Z")),
+    });
+    await db.doc("matches/a_b/messages/m2").set({
+      senderId: "a",
+      text: "second",
+      createdAt: Timestamp.fromDate(new Date("2026-10-10T10:05:00Z")),
+    });
+  }
+
+  const deleted = (messageId) => ({
+    matchId: "a_b",
+    messageId,
+    wasDeletedForEveryone: false,
+    isDeletedForEveryone: true,
+  });
+
+  test("deleting the newest message for everyone replaces the preview", async () => {
+    await seedChat();
+    assert.equal(await handleMessageUpdated(db, deleted("m2")), true);
+    assert.equal((await db.doc("matches/a_b").get()).get("lastMessage"), DELETED_MESSAGE_PREVIEW);
+  });
+
+  test("deleting an older message leaves the preview alone", async () => {
+    await seedChat();
+    assert.equal(await handleMessageUpdated(db, deleted("m1")), false);
+    assert.equal((await db.doc("matches/a_b").get()).get("lastMessage"), "second");
+  });
+
+  test("other changes, such as read receipts, are ignored", async () => {
+    await seedChat();
+    const receipt = {matchId: "a_b", messageId: "m2", wasDeletedForEveryone: undefined, isDeletedForEveryone: undefined};
+    assert.equal(await handleMessageUpdated(db, receipt), false);
+    assert.equal((await db.doc("matches/a_b").get()).get("lastMessage"), "second");
   });
 });

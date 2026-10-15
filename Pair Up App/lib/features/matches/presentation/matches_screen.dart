@@ -27,7 +27,14 @@ class MatchesScreen extends ConsumerWidget {
           onRetry: () => ref.invalidate(matchesProvider),
         ),
         data: (list) {
-          if (uid == null || list.isEmpty) {
+          // Chats the user deleted stay out of the list until a new message.
+          final visible = uid == null
+              ? <Match>[]
+              : [
+                  for (final match in list)
+                    if (!match.isHiddenFor(uid)) match,
+                ];
+          if (uid == null || visible.isEmpty) {
             return EmptyView(
               title: Strings.matchesEmptyTitle,
               message: Strings.matchesEmptyMessage,
@@ -36,8 +43,14 @@ class MatchesScreen extends ConsumerWidget {
             );
           }
 
-          final fresh = [for (final match in list) if (match.isNew) match];
-          final conversations = [for (final match in list) if (!match.isNew) match];
+          final fresh = [
+            for (final match in visible)
+              if (match.isNew) match,
+          ];
+          final conversations = [
+            for (final match in visible)
+              if (!match.isNew) match,
+          ];
 
           return ListView(
             padding: const EdgeInsets.only(bottom: 24),

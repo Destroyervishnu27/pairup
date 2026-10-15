@@ -173,14 +173,18 @@ service cloud.firestore {
 
       allow update: if (
           isParticipant(resource.data)
-          && changedKeys().hasOnly(['unread', 'typing', 'isActive'])
+          && changedKeys().hasOnly(['unread', 'typing', 'isActive', 'clearedAt'])
           // Read: reset my own unread count to zero.
+          // Delete chat: stamp my own clearedAt with the current time.
           && (!changedKeys().hasAny(['unread'])
               || (onlyOwnEntryChanged('unread') && request.resource.data.unread[request.auth.uid] == 0))
           // Typing: touch or clear my own typing time.
           && (!changedKeys().hasAny(['typing']) || onlyOwnEntryChanged('typing'))
           // Unmatch: active -> inactive, never back.
           && (!changedKeys().hasAny(['isActive']) || request.resource.data.isActive == false)
+          && (!changedKeys().hasAny(['clearedAt'])
+              || (onlyOwnEntryChanged('clearedAt')
+                  && request.resource.data.clearedAt[request.auth.uid] == request.time))
         ) || (
           // Moderators may deactivate a match.
           isModerator() && changedKeys().hasOnly(['isActive'])
@@ -205,12 +209,25 @@ service cloud.firestore {
           && request.resource.data.createdAt == request.time
           && request.resource.data.readBy.size() == 0;
 
-        // Read receipts: a participant may add only their own uid to readBy.
-        allow update: if isParticipant(parentMatch())
-          && changedKeys().hasOnly(['readBy'])
-          && request.resource.data.readBy.toSet().difference(resource.data.readBy.toSet())
-               .hasOnly([request.auth.uid])
-          && request.resource.data.readBy.toSet().hasAll(resource.data.readBy);
+        // A participant may add only their own uid to a list (readBy, deletedFor).
+        function onlyAddsSelf(field) {
+          let before = resource.data.get(field, []);
+          let after = request.resource.data.get(field, []);
+          return after.toSet().difference(before.toSet()).hasOnly([request.auth.uid])
+            && after.toSet().hasAll(before);
+        }
+
+        allow update: if isParticipant(parentMatch()) && (
+          // Read receipts.
+          (changedKeys().hasOnly(['readBy']) && onlyAddsSelf('readBy'))
+          // Delete for me: hide the message for myself only.
+          || (changedKeys().hasOnly(['deletedFor']) && onlyAddsSelf('deletedFor'))
+          // Delete for everyone: only the sender, and the text goes with it.
+          || (resource.data.senderId == request.auth.uid
+              && changedKeys().hasOnly(['deletedForEveryone', 'text'])
+              && request.resource.data.deletedForEveryone == true
+              && request.resource.data.text == '')
+        );
 
         allow delete: if false;
       }

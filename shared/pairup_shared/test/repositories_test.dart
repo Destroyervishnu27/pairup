@@ -276,4 +276,43 @@ void main() {
     expect(AdminRole.fromClaim('hacker'), isNull);
     expect(AdminRole.fromClaim(null), isNull);
   });
+
+
+  group('deleting messages and chats', () {
+    late ChatRepository chat;
+    late MatchRepository matches;
+
+    setUp(() async {
+      chat = ChatRepository(db);
+      matches = MatchRepository(db);
+      await db.doc('matches/a_b').set({
+        'users': ['a', 'b'],
+        'isActive': true,
+        'unread': {'a': 2, 'b': 0},
+      });
+      await db.doc('matches/a_b/messages/m1').set({'senderId': 'a', 'text': 'Hello', 'readBy': []});
+    });
+
+    test('delete for me adds only my uid', () async {
+      await chat.deleteForMe(matchId: 'a_b', messageId: 'm1', uid: 'b');
+      final message = (await chat.watchMessages('a_b').first).single;
+      expect(message.deletedFor, ['b']);
+      expect(message.text, 'Hello');
+    });
+
+    test('delete for everyone clears the text', () async {
+      await chat.deleteForEveryone(matchId: 'a_b', messageId: 'm1');
+      final message = (await chat.watchMessages('a_b').first).single;
+      expect(message.deletedForEveryone, isTrue);
+      expect(message.text, isEmpty);
+    });
+
+    test('deleting a chat stamps my clear time and my unread count only', () async {
+      await matches.clearChat(matchId: 'a_b', uid: 'a');
+      final match = (await matches.getMatch('a_b'))!;
+      expect(match.clearedAt.keys, ['a']);
+      expect(match.unreadFor('a'), 0);
+      expect(match.isActive, isTrue, reason: 'deleting a chat is not an unmatch');
+    });
+  });
 }

@@ -23,7 +23,9 @@ mixin _$Match {
 @TimestampConverter() DateTime? get lastMessageAt;/// Unread message count per uid.
  Map<String, int> get unread;/// False after an unmatch; the chat is hidden for both users.
  bool get isActive;/// When each uid last typed.
-@TimestampConverter() Map<String, DateTime> get typing;
+@TimestampConverter() Map<String, DateTime> get typing;/// When each uid deleted the chat for themselves. Messages up to then are
+/// hidden for that uid only; a newer message brings the chat back.
+@TimestampConverter() Map<String, DateTime> get clearedAt;
 /// Create a copy of Match
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -37,20 +39,20 @@ $MatchCopyWith<Match> get copyWith => _$MatchCopyWithImpl<Match>(this as Match, 
 @override
 bool operator ==(Object other) {
   final _this = this as Match;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Match&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.lastMessage, _this.lastMessage) || other.lastMessage == _this.lastMessage)&&(identical(other.lastMessageAt, _this.lastMessageAt) || other.lastMessageAt == _this.lastMessageAt)&&const DeepCollectionEquality().equals(other.unread, _this.unread)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&const DeepCollectionEquality().equals(other.typing, _this.typing));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Match&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.lastMessage, _this.lastMessage) || other.lastMessage == _this.lastMessage)&&(identical(other.lastMessageAt, _this.lastMessageAt) || other.lastMessageAt == _this.lastMessageAt)&&const DeepCollectionEquality().equals(other.unread, _this.unread)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&const DeepCollectionEquality().equals(other.typing, _this.typing)&&const DeepCollectionEquality().equals(other.clearedAt, _this.clearedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Match;
-  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.users),_this.createdAt,_this.lastMessage,_this.lastMessageAt,const DeepCollectionEquality().hash(_this.unread),_this.isActive,const DeepCollectionEquality().hash(_this.typing));
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.users),_this.createdAt,_this.lastMessage,_this.lastMessageAt,const DeepCollectionEquality().hash(_this.unread),_this.isActive,const DeepCollectionEquality().hash(_this.typing),const DeepCollectionEquality().hash(_this.clearedAt));
 }
 
 @override
 String toString() {
   final _this = this as Match;
-  return 'Match(id: ${_this.id}, users: ${_this.users}, createdAt: ${_this.createdAt}, lastMessage: ${_this.lastMessage}, lastMessageAt: ${_this.lastMessageAt}, unread: ${_this.unread}, isActive: ${_this.isActive}, typing: ${_this.typing})';
+  return 'Match(id: ${_this.id}, users: ${_this.users}, createdAt: ${_this.createdAt}, lastMessage: ${_this.lastMessage}, lastMessageAt: ${_this.lastMessageAt}, unread: ${_this.unread}, isActive: ${_this.isActive}, typing: ${_this.typing}, clearedAt: ${_this.clearedAt})';
 }
 
 
@@ -61,7 +63,7 @@ abstract mixin class $MatchCopyWith<$Res>  {
   factory $MatchCopyWith(Match value, $Res Function(Match) _then) = _$MatchCopyWithImpl;
 @useResult
 $Res call({
- String id, List<String> users,@TimestampConverter() DateTime? createdAt, String? lastMessage,@TimestampConverter() DateTime? lastMessageAt, Map<String, int> unread, bool isActive,@TimestampConverter() Map<String, DateTime> typing
+ String id, List<String> users,@TimestampConverter() DateTime? createdAt, String? lastMessage,@TimestampConverter() DateTime? lastMessageAt, Map<String, int> unread, bool isActive,@TimestampConverter() Map<String, DateTime> typing,@TimestampConverter() Map<String, DateTime> clearedAt
 });
 
 
@@ -78,7 +80,7 @@ class _$MatchCopyWithImpl<$Res>
 
 /// Create a copy of Match
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? users = null,Object? createdAt = freezed,Object? lastMessage = freezed,Object? lastMessageAt = freezed,Object? unread = null,Object? isActive = null,Object? typing = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? users = null,Object? createdAt = freezed,Object? lastMessage = freezed,Object? lastMessageAt = freezed,Object? unread = null,Object? isActive = null,Object? typing = null,Object? clearedAt = null,}) {
   return _then(Match(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
@@ -88,6 +90,7 @@ as String?,lastMessageAt: freezed == lastMessageAt ? _self.lastMessageAt : lastM
 as DateTime?,unread: null == unread ? _self.unread : unread // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,typing: null == typing ? _self.typing : typing // ignore: cast_nullable_to_non_nullable
+as Map<String, DateTime>,clearedAt: null == clearedAt ? _self.clearedAt : clearedAt // ignore: cast_nullable_to_non_nullable
 as Map<String, DateTime>,
   ));
 }
@@ -173,10 +176,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  List<String> users, @TimestampConverter()  DateTime? createdAt,  String? lastMessage, @TimestampConverter()  DateTime? lastMessageAt,  Map<String, int> unread,  bool isActive, @TimestampConverter()  Map<String, DateTime> typing)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  List<String> users, @TimestampConverter()  DateTime? createdAt,  String? lastMessage, @TimestampConverter()  DateTime? lastMessageAt,  Map<String, int> unread,  bool isActive, @TimestampConverter()  Map<String, DateTime> typing, @TimestampConverter()  Map<String, DateTime> clearedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Match() when $default != null:
-return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.lastMessageAt,_that.unread,_that.isActive,_that.typing);case _:
+return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.lastMessageAt,_that.unread,_that.isActive,_that.typing,_that.clearedAt);case _:
   return orElse();
 
 }
@@ -194,10 +197,10 @@ return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.las
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  List<String> users, @TimestampConverter()  DateTime? createdAt,  String? lastMessage, @TimestampConverter()  DateTime? lastMessageAt,  Map<String, int> unread,  bool isActive, @TimestampConverter()  Map<String, DateTime> typing)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  List<String> users, @TimestampConverter()  DateTime? createdAt,  String? lastMessage, @TimestampConverter()  DateTime? lastMessageAt,  Map<String, int> unread,  bool isActive, @TimestampConverter()  Map<String, DateTime> typing, @TimestampConverter()  Map<String, DateTime> clearedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Match():
-return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.lastMessageAt,_that.unread,_that.isActive,_that.typing);case _:
+return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.lastMessageAt,_that.unread,_that.isActive,_that.typing,_that.clearedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -214,10 +217,10 @@ return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.las
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  List<String> users, @TimestampConverter()  DateTime? createdAt,  String? lastMessage, @TimestampConverter()  DateTime? lastMessageAt,  Map<String, int> unread,  bool isActive, @TimestampConverter()  Map<String, DateTime> typing)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  List<String> users, @TimestampConverter()  DateTime? createdAt,  String? lastMessage, @TimestampConverter()  DateTime? lastMessageAt,  Map<String, int> unread,  bool isActive, @TimestampConverter()  Map<String, DateTime> typing, @TimestampConverter()  Map<String, DateTime> clearedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Match() when $default != null:
-return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.lastMessageAt,_that.unread,_that.isActive,_that.typing);case _:
+return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.lastMessageAt,_that.unread,_that.isActive,_that.typing,_that.clearedAt);case _:
   return null;
 
 }
@@ -229,7 +232,7 @@ return $default(_that.id,_that.users,_that.createdAt,_that.lastMessage,_that.las
 @JsonSerializable()
 
 class _Match extends Match {
-  const _Match({this.id = '',  List<String> users = const <String>[], @TimestampConverter() this.createdAt, this.lastMessage, @TimestampConverter() this.lastMessageAt,  Map<String, int> unread = const <String, int>{}, this.isActive = true, @TimestampConverter()  Map<String, DateTime> typing = const <String, DateTime>{}}): _users = users,_unread = unread,_typing = typing,super._();
+  const _Match({this.id = '',  List<String> users = const <String>[], @TimestampConverter() this.createdAt, this.lastMessage, @TimestampConverter() this.lastMessageAt,  Map<String, int> unread = const <String, int>{}, this.isActive = true, @TimestampConverter()  Map<String, DateTime> typing = const <String, DateTime>{}, @TimestampConverter()  Map<String, DateTime> clearedAt = const <String, DateTime>{}}): _users = users,_unread = unread,_typing = typing,_clearedAt = clearedAt,super._();
   factory _Match.fromJson(Map<String, dynamic> json) => _$MatchFromJson(json);
 
 @override@JsonKey() final  String id;
@@ -268,6 +271,17 @@ class _Match extends Match {
   return EqualUnmodifiableMapView(_typing);
 }
 
+/// When each uid deleted the chat for themselves. Messages up to then are
+/// hidden for that uid only; a newer message brings the chat back.
+ final  Map<String, DateTime> _clearedAt;
+/// When each uid deleted the chat for themselves. Messages up to then are
+/// hidden for that uid only; a newer message brings the chat back.
+@override@JsonKey()@TimestampConverter() Map<String, DateTime> get clearedAt {
+  if (_clearedAt is EqualUnmodifiableMapView) return _clearedAt;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_clearedAt);
+}
+
 
 /// Create a copy of Match
 /// with the given fields replaced by the non-null parameter values.
@@ -282,18 +296,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Match&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.users, _users)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&const DeepCollectionEquality().equals(other.unread, _unread)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.typing, _typing));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Match&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.users, _users)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&const DeepCollectionEquality().equals(other.unread, _unread)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.typing, _typing)&&const DeepCollectionEquality().equals(other.clearedAt, _clearedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_users),createdAt,lastMessage,lastMessageAt,const DeepCollectionEquality().hash(_unread),isActive,const DeepCollectionEquality().hash(_typing));
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_users),createdAt,lastMessage,lastMessageAt,const DeepCollectionEquality().hash(_unread),isActive,const DeepCollectionEquality().hash(_typing),const DeepCollectionEquality().hash(_clearedAt));
 }
 
 @override
 String toString() {
-    return 'Match(id: $id, users: $users, createdAt: $createdAt, lastMessage: $lastMessage, lastMessageAt: $lastMessageAt, unread: $unread, isActive: $isActive, typing: $typing)';
+    return 'Match(id: $id, users: $users, createdAt: $createdAt, lastMessage: $lastMessage, lastMessageAt: $lastMessageAt, unread: $unread, isActive: $isActive, typing: $typing, clearedAt: $clearedAt)';
 }
 
 
@@ -304,7 +318,7 @@ abstract mixin class _$MatchCopyWith<$Res> implements $MatchCopyWith<$Res> {
   factory _$MatchCopyWith(_Match value, $Res Function(_Match) _then) = __$MatchCopyWithImpl;
 @override @useResult
 $Res call({
- String id, List<String> users,@TimestampConverter() DateTime? createdAt, String? lastMessage,@TimestampConverter() DateTime? lastMessageAt, Map<String, int> unread, bool isActive,@TimestampConverter() Map<String, DateTime> typing
+ String id, List<String> users,@TimestampConverter() DateTime? createdAt, String? lastMessage,@TimestampConverter() DateTime? lastMessageAt, Map<String, int> unread, bool isActive,@TimestampConverter() Map<String, DateTime> typing,@TimestampConverter() Map<String, DateTime> clearedAt
 });
 
 
@@ -321,7 +335,7 @@ class __$MatchCopyWithImpl<$Res>
 
 /// Create a copy of Match
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? users = null,Object? createdAt = freezed,Object? lastMessage = freezed,Object? lastMessageAt = freezed,Object? unread = null,Object? isActive = null,Object? typing = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? users = null,Object? createdAt = freezed,Object? lastMessage = freezed,Object? lastMessageAt = freezed,Object? unread = null,Object? isActive = null,Object? typing = null,Object? clearedAt = null,}) {
   return _then(_Match(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,users: null == users ? _self._users : users // ignore: cast_nullable_to_non_nullable
@@ -331,6 +345,7 @@ as String?,lastMessageAt: freezed == lastMessageAt ? _self.lastMessageAt : lastM
 as DateTime?,unread: null == unread ? _self._unread : unread // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,typing: null == typing ? _self._typing : typing // ignore: cast_nullable_to_non_nullable
+as Map<String, DateTime>,clearedAt: null == clearedAt ? _self._clearedAt : clearedAt // ignore: cast_nullable_to_non_nullable
 as Map<String, DateTime>,
   ));
 }

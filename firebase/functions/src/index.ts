@@ -4,14 +4,14 @@ import {getFirestore} from "firebase-admin/firestore";
 import {getMessaging} from "firebase-admin/messaging";
 import {getStorage} from "firebase-admin/storage";
 import {setGlobalOptions} from "firebase-functions/v2";
-import {onDocumentCreated} from "firebase-functions/v2/firestore";
+import {onDocumentCreated, onDocumentUpdated} from "firebase-functions/v2/firestore";
 import {type CallableRequest, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import {onObjectFinalized} from "firebase-functions/v2/storage";
 import * as account from "./account";
 import * as admin from "./admin";
 import {broadcastPush as sendBroadcast} from "./broadcast";
-import {handleMessageCreated} from "./messages";
+import {handleMessageCreated, handleMessageUpdated} from "./messages";
 import {type Likelihood, type SafeSearch, handlePhotoUploaded} from "./photos";
 import {aggregateDailyStats as runDailyStats} from "./stats";
 import {handleSwipeCreated} from "./swipes";
@@ -56,6 +56,20 @@ export const onMessageCreated = onDocumentCreated(
       matchId: event.params.matchId,
       senderId: snapshot.get("senderId"),
       text: snapshot.get("text"),
+    });
+  },
+);
+
+/** A message changed. Keeps the match preview from showing a message deleted for everyone. */
+export const onMessageUpdated = onDocumentUpdated(
+  "matches/{matchId}/messages/{messageId}",
+  async (event) => {
+    if (!event.data) return;
+    await handleMessageUpdated(getFirestore(), {
+      matchId: event.params.matchId,
+      messageId: event.params.messageId,
+      wasDeletedForEveryone: event.data.before.get("deletedForEveryone"),
+      isDeletedForEveryone: event.data.after.get("deletedForEveryone"),
     });
   },
 );

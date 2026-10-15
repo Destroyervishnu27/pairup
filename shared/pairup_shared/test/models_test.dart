@@ -271,4 +271,66 @@ void main() {
       expect(() => converter.fromJson(true), throwsArgumentError);
     });
   });
+
+
+  group('message and chat deletion', () {
+    final cleared = DateTime(2026, 10, 10, 12);
+
+    test('a message deleted for me is hidden only for me', () {
+      const message = Message(id: 'm1', senderId: 'alice', deletedFor: ['bob']);
+      expect(message.isVisibleTo('bob'), isFalse);
+      expect(message.isVisibleTo('alice'), isTrue);
+    });
+
+    test('only the sender can delete for everyone, once', () {
+      const message = Message(id: 'm1', senderId: 'alice');
+      expect(message.canDeleteForEveryone('alice'), isTrue);
+      expect(message.canDeleteForEveryone('bob'), isFalse);
+      expect(message.copyWith(deletedForEveryone: true).canDeleteForEveryone('alice'), isFalse);
+    });
+
+    test('a deleted chat stays hidden until a newer message arrives', () {
+      final match = Match(
+        id: 'alice_bob',
+        users: const ['alice', 'bob'],
+        lastMessage: 'old',
+        lastMessageAt: cleared.subtract(const Duration(minutes: 1)),
+        clearedAt: {'alice': cleared},
+      );
+      expect(match.isHiddenFor('alice'), isTrue);
+      expect(match.isHiddenFor('bob'), isFalse);
+      expect(
+        match.copyWith(lastMessageAt: cleared.add(const Duration(minutes: 1))).isHiddenFor('alice'),
+        isFalse,
+      );
+    });
+
+    test('only messages after the clear are shown to the person who deleted the chat', () {
+      final match = Match(id: 'alice_bob', clearedAt: {'alice': cleared});
+      final before = Message(senderId: 'bob', createdAt: cleared.subtract(const Duration(hours: 1)));
+      final after = Message(senderId: 'bob', createdAt: cleared.add(const Duration(seconds: 1)));
+      const pending = Message(senderId: 'alice');
+
+      expect(match.isAfterClearFor('alice', before), isFalse);
+      expect(match.isAfterClearFor('alice', after), isTrue);
+      expect(match.isAfterClearFor('alice', pending), isTrue);
+      expect(match.isAfterClearFor('bob', before), isTrue);
+    });
+
+    test('the deletion fields survive a Firestore round trip', () async {
+      final message = Message(
+        id: 'm1',
+        senderId: 'alice',
+        createdAt: created,
+        deletedFor: const ['bob'],
+        deletedForEveryone: true,
+      );
+      final doc = await roundTrip('matches/a_b/messages/m1', message.toFirestore());
+      expect(Message.fromDoc(doc), message);
+
+      final match = Match(id: 'a_b', users: const ['a', 'b'], clearedAt: {'a': created});
+      final matchDoc = await roundTrip('matches/a_b', match.toJson()..remove('id'));
+      expect(Match.fromDoc(matchDoc).clearedAt, {'a': created});
+    });
+  });
 }

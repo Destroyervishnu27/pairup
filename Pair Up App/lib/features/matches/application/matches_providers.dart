@@ -18,7 +18,9 @@ final unreadCountProvider = Provider<int>((ref) {
   final uid = ref.watch(currentUidProvider);
   final matches = ref.watch(matchesProvider).value;
   if (uid == null || matches == null) return 0;
-  return matches.fold(0, (total, match) => total + match.unreadFor(uid));
+  return matches
+      .where((match) => !match.isHiddenFor(uid))
+      .fold(0, (total, match) => total + match.unreadFor(uid));
 });
 
 /// Detects matches created while the app is open, so the "It's a Match"

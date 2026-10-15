@@ -22,6 +22,12 @@ abstract class Message with _$Message {
 
     /// Uids that have opened the chat since this message arrived.
     @Default(<String>[]) List<String> readBy,
+
+    /// Uids who deleted the message for themselves; it is hidden only for them.
+    @Default(<String>[]) List<String> deletedFor,
+
+    /// The sender deleted the message for both people; its text is cleared.
+    @Default(false) bool deletedForEveryone,
   }) = _Message;
 
   factory Message.fromJson(Map<String, dynamic> json) => _$MessageFromJson(json);
@@ -35,4 +41,10 @@ abstract class Message with _$Message {
   static const maxLength = 1000;
 
   bool isReadBy(String uid) => readBy.contains(uid);
+
+  /// Whether [uid] should see this message at all.
+  bool isVisibleTo(String uid) => !deletedFor.contains(uid);
+
+  /// Only the sender can delete a message for both people, and only once.
+  bool canDeleteForEveryone(String uid) => senderId == uid && !deletedForEveryone;
 }

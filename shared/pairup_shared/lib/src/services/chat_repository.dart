@@ -47,6 +47,26 @@ class ChatRepository {
     });
   }
 
+  /// Hides a message for [uid] only; the other person still sees it.
+  Future<void> deleteForMe({
+    required String matchId,
+    required String messageId,
+    required String uid,
+  }) {
+    return _messages(matchId).doc(messageId).update({
+      'deletedFor': FieldValue.arrayUnion([uid]),
+    });
+  }
+
+  /// Deletes the sender's own message for both people: the text is removed and
+  /// both see "This message was deleted".
+  Future<void> deleteForEveryone({required String matchId, required String messageId}) {
+    return _messages(matchId).doc(messageId).update({
+      'deletedForEveryone': true,
+      'text': '',
+    });
+  }
+
   /// Adds [uid] to `readBy` on every message in [messages] they have not read yet.
   Future<void> markMessagesRead({
     required String matchId,
